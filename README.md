@@ -49,9 +49,24 @@ src/
 
 Design tokens and decisions: see [`DESIGN.md`](DESIGN.md).
 
-## Deploy to Vercel
+## Deploy
 
-1. Push this folder to a GitHub repo.
-2. Go to [vercel.com/new](https://vercel.com/new), import the repo and keep the defaults (framework: Next.js).
-3. After the first deploy, set `site.url` in `portfolio.ts` to your production domain and redeploy
-   (it's used for canonical URLs, the sitemap and social cards).
+`npm run build` produces a fully static site in `out/` (Next.js static export), so it runs on
+any static host.
+
+### Cloudflare Workers
+
+`wrangler.jsonc` is already set up to serve `out/` as static assets.
+
+1. In Cloudflare: **Workers & Pages → Create → Import a repository** and pick this repo.
+2. Build command: `npm run build` · Deploy command: `npx wrangler deploy`.
+3. The `name` in `wrangler.jsonc` must match your Worker's name in the dashboard.
+
+Test locally with `npm run build && npx wrangler dev`.
+
+### Vercel
+
+Import the repo at [vercel.com/new](https://vercel.com/new) and keep the defaults.
+
+After the first deploy, set `site.url` in `portfolio.ts` to your production domain and redeploy
+(it's used for canonical URLs, the sitemap and social cards).

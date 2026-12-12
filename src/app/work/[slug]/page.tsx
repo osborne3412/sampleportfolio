@@ -8,8 +8,9 @@ import { TableOfContents } from "@/components/case-study/TableOfContents";
 import { Contact } from "@/components/sections/Contact";
 import { Container } from "@/components/ui/primitives";
 
-// Every case study is prerendered at build time. Unknown slugs hit notFound()
-// (with Cache Components enabled, `dynamicParams` is not available).
+// Every case study is prerendered at build time; any other slug is a 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
 }
