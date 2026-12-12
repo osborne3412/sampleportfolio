@@ -1,1 +1,57 @@
-# sampleportfolio
+# Osborne: Portfolio
+
+Personal portfolio for a Product Designer / AI-native builder. Built with
+**Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Lucide**.
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (type-checks too)
+npm run lint
+```
+
+## Edit content
+
+**Every word on the site lives in [`src/data/portfolio.ts`](src/data/portfolio.ts).**
+Search it for `TODO`. Any string containing `[TODO: …]` shows on the page as an amber dashed
+chip, so gaps are visible in the browser too.
+
+- **Images / GIFs:** put files in `public/work/<project>/…` and set `src` on the matching
+  `cover` or `media` entry (e.g. `src: "/work/weather/cover.png"`). Until then, a labelled
+  16:9 placeholder frame tells you what to drop in.
+- **Resume:** add `public/resume.pdf`.
+- **New case study:** add an object to `caseStudies`. The `/work/[slug]` page, homepage card,
+  sitemap and "next case study" link update automatically. Sections are built from typed
+  blocks: `paragraph`, `list`, `cards`, `steps`, `table`, `metrics`, `callout`, `quote`, `media`.
+
+## Structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx              # fonts, metadata, no-flash theme script, nav + footer
+│   ├── page.tsx                # homepage
+│   ├── globals.css             # design tokens → Tailwind @theme
+│   ├── work/[slug]/page.tsx    # case-study template (statically generated)
+│   ├── opengraph-image.tsx     # social preview card
+│   ├── sitemap.ts · robots.ts · icon.svg · not-found.tsx
+├── components/
+│   ├── layout/                 # Navbar, ThemeToggle, Footer
+│   ├── sections/               # Hero, SelectedWork, HowIWork, Experience, Contact
+│   ├── playground/             # Design × Code Playground + FintechCard + tokens
+│   ├── case-study/             # header, block renderer, table of contents, next project
+│   └── ui/                     # Button, primitives, MediaFrame, RichText, CopyEmailButton, BrandIcons
+├── data/portfolio.ts           # ← all content
+└── lib/                        # cn(), formatINR(), useActiveSection()
+```
+
+Design tokens and decisions: see [`DESIGN.md`](DESIGN.md).
+
+## Deploy to Vercel
+
+1. Push this folder to a GitHub repo.
+2. Go to [vercel.com/new](https://vercel.com/new), import the repo and keep the defaults (framework: Next.js).
+3. After the first deploy, set `site.url` in `portfolio.ts` to your production domain and redeploy
+   (it's used for canonical URLs, the sitemap and social cards).
