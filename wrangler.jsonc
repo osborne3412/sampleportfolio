@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves the static export in ./out.
+// Build command: npm run build   ·   Deploy command: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in your Cloudflare dashboard.
+  "name": "sampleportfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
