@@ -53,7 +53,7 @@ export function MediaFrame({
         <span className="flex size-8 items-center justify-center rounded-md border border-border-strong bg-surface text-subtle">
           <ImagePlus className="size-4" aria-hidden />
         </span>
-        <p className="label-mono text-[10px] text-subtle">{ui.placeholderPrefix} · {media.hint ?? "1600 × 900"}</p>
+        <p className="label-caps text-[10px] text-subtle">{ui.placeholderPrefix} · {media.hint ?? "1600 × 900"}</p>
         <p className="text-[13px] leading-snug text-muted text-balance">{media.placeholder}</p>
       </div>
     </div>

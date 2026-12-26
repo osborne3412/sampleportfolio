@@ -69,7 +69,7 @@ export function Navbar() {
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "relative rounded-md px-3 py-1.5 text-[13px] transition-colors hover:text-fg",
+                      "relative whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] lg:px-3 transition-colors hover:text-fg",
                       isActive ? "text-fg" : "text-muted",
                     )}
                   >
@@ -77,7 +77,7 @@ export function Navbar() {
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute inset-x-3 -bottom-[13px] h-px bg-fg transition-opacity duration-200",
+                        "absolute inset-x-2 -bottom-[13px] h-px bg-fg transition-opacity duration-200 lg:inset-x-3",
                         isActive ? "opacity-100" : "opacity-0",
                       )}
                     />

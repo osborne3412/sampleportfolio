@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Globe } from "lucide-react";
 import { ui, type CaseStudy, type LinkItem } from "@/data/portfolio";
-import { buttonClasses } from "@/components/ui/Button";
+import { buttonClasses, nudge } from "@/components/ui/Button";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { RichText } from "@/components/ui/RichText";
@@ -20,7 +20,7 @@ export function CaseStudyHeader({ study }: { study: CaseStudy }) {
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Badge>{study.badge}</Badge>
-        {study.period ? <span className="font-mono text-[12px] text-subtle">{study.period}</span> : null}
+        {study.period ? <span className="tabular-nums text-[12px] text-subtle">{study.period}</span> : null}
       </div>
 
       <h1 className="mt-5 max-w-[20ch] text-[36px] font-semibold leading-[1.06] tracking-[-0.035em] text-fg text-balance sm:text-[48px] lg:text-[56px]">
@@ -36,10 +36,10 @@ export function CaseStudyHeader({ study }: { study: CaseStudy }) {
         ))}
       </ul>
 
-      <dl className="mt-10 grid gap-px overflow-hidden rounded-[10px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl shadow-card bg-border sm:grid-cols-2 lg:grid-cols-4">
         {study.meta.map((item) => (
           <div key={item.label} className="bg-surface p-4">
-            <dt className="label-mono text-[10px] text-subtle">{item.label}</dt>
+            <dt className="label-caps text-[10px] text-subtle">{item.label}</dt>
             <dd className="mt-1.5 text-[14px] leading-snug text-fg">
               <RichText text={item.value} />
             </dd>
@@ -49,7 +49,7 @@ export function CaseStudyHeader({ study }: { study: CaseStudy }) {
 
       {study.links?.length ? <CaseStudyLinks links={study.links} className="mt-6" /> : null}
 
-      <div className="mt-10 overflow-hidden rounded-[12px] border border-border">
+      <div className="mt-10 overflow-hidden rounded-[20px] shadow-card">
         <MediaFrame media={study.cover} priority sizes="(min-width: 1120px) 1060px, 100vw" />
       </div>
     </header>
@@ -92,7 +92,7 @@ export function CaseStudyLinks({ links, className }: { links: LinkItem[]; classN
           >
             <Icon aria-hidden />
             {link.label}
-            <ArrowUpRight aria-hidden />
+            <ArrowUpRight className={nudge.out} aria-hidden />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         );

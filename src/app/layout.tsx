@@ -1,21 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import { site, ui } from "@/data/portfolio";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+// General Sans is served by Fontshare: its licence limits redistributing the
+// files, so they are linked rather than committed. "@1" is the variable font.
+const FONT_CSS = "https://api.fontshare.com/v2/css?f[]=general-sans@1&display=swap";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -55,10 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONT_CSS} precedence="default" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body id="top" className="flex min-h-dvh flex-col bg-canvas font-sans text-fg antialiased">

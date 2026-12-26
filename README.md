@@ -21,6 +21,8 @@ chip, so gaps are visible in the browser too.
 - **Images / GIFs:** put files in `public/work/<project>/…` and set `src` on the matching
   `cover` or `media` entry (e.g. `src: "/work/weather/cover.png"`). Until then, a labelled
   16:9 placeholder frame tells you what to drop in.
+- **Visual design ring:** add images to `public/visual-design/` and an entry to `visualDesigns`,
+  including the details to zoom into.
 - **Resume:** add `public/resume.pdf`.
 - **New case study:** add an object to `caseStudies`. The `/work/[slug]` page, homepage card,
   sitemap and "next case study" link update automatically. Sections are built from typed
@@ -40,11 +42,11 @@ src/
 ├── components/
 │   ├── layout/                 # Navbar, ThemeToggle, Footer
 │   ├── sections/               # Hero, SelectedWork, HowIWork, Experience, Contact
-│   ├── playground/             # Design × Code Playground + FintechCard + tokens
+│   ├── visual-design/          # isometric ring of glass cards with UI work
 │   ├── case-study/             # header, block renderer, table of contents, next project
 │   └── ui/                     # Button, primitives, MediaFrame, RichText, CopyEmailButton, BrandIcons
 ├── data/portfolio.ts           # ← all content
-└── lib/                        # cn(), formatINR(), useActiveSection()
+└── lib/                        # cn(), isTodo(), useActiveSection()
 ```
 
 Design tokens and decisions: see [`DESIGN.md`](DESIGN.md).

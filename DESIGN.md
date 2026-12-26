@@ -27,24 +27,44 @@ product work. Light is an **editorial off-white**. The choice is saved to
 
 ## Typography
 
-- **Inter** for UI and body copy (`font-sans`), via `next/font`, self-hosted.
-- **JetBrains Mono** for eyebrows, tags, dates, numbers and code (`font-mono`).
-- Scale: display 40 / 52 / 64px (−0.035em), section titles 28–32px (−0.025em),
-  body 15–17px with a 1.6–1.75 line height, mono labels 10–11px uppercase with +0.08em tracking (`label-mono`).
+- **General Sans** for everything, loaded from Fontshare's CSS API in `src/app/layout.tsx`. The
+  font files aren't in this repo because their licence limits redistribution.
+- Scale: display 40 / 52 / 64px (−0.03em), section titles 28–32px (−0.025em),
+  body 15–17px with a 1.6–1.75 line height, labels 10–11px uppercase with +0.06em tracking (`label-caps`).
 - Numbers in data UI use `tabular-nums`.
 
 ## Spacing, shape, motion
 
 - 4px base grid; container 1120px max with 20 / 32px gutters.
 - Sections: 96px vertical padding on desktop, 80px on mobile.
-- Radius: 6px controls, 10px cards, 12px large panels, full for pills.
+- Radius: 10px controls, 16px grids, 20px cards and panels, full for pills.
 - Hairline bento grids use a 1px `gap` over `bg-border`.
-- Motion: 150–200ms, opacity and transform only. All animation and smooth scrolling
+- Motion: 200ms ease-out for controls, 300ms for card shadows. All animation and smooth scrolling
   is disabled under `prefers-reduced-motion`.
+- Exception: the visual design ring turns slowly (44s a lap) at an isometric angle, and the flat
+  card's camera drifts between details (1.8s a move). Both stop off screen and can be paused.
+- Glass (`glass-card`) is reserved for that ring. Everything else stays solid.
+
+## Shadows, buttons and micro interactions
+
+Inspired by [AlignUI](https://alignui.com). `buttonClasses` is adapted from its MIT-licensed
+FancyButton. Shadows are layered: a 1px ring instead of a border, a lit edge, then soft falloff.
+
+| Token               | Use                                                    |
+| ------------------- | ------------------------------------------------------ |
+| `shadow-card`       | Cards, panels and grids at rest                        |
+| `shadow-card-hover` | Clickable cards on hover                               |
+| `shadow-primary`    | Primary button, with a sheen that strengthens on hover |
+| `shadow-secondary`  | Secondary and icon buttons; settles flat on hover      |
+| `shadow-chip`       | Tags, icon tiles, media frames                         |
+
+- Button icons nudge 2px the way they point (`nudge`). Buttons press to 98%.
+- Icon tiles fill with the accent when their card is hovered.
 
 ## Accessibility
 
 - Skip link, semantic landmarks, one `h1` per page.
-- Segmented controls are native radio groups (arrow keys work), with visible focus rings.
-- Live regions announce playground changes and the "email copied" status.
+- Ring cards are buttons: Tab turns each one flat, Escape puts it back. It has previous, next and
+  pause buttons, and stays still under reduced motion.
+- Live regions announce the "email copied" status.
 - Every icon-only button has an `aria-label`. Decorative SVGs are `aria-hidden`.

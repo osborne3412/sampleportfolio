@@ -60,7 +60,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 aria-labelledby={`${section.id}-title`}
                 className="border-t border-border py-12 first:border-t-0 first:pt-0"
               >
-                <p className="font-mono text-[12px] text-subtle">{String(i + 1).padStart(2, "0")}</p>
+                <p className="tabular-nums text-[12px] text-subtle">{String(i + 1).padStart(2, "0")}</p>
                 <h2
                   id={`${section.id}-title`}
                   className="mt-2 text-[26px] font-semibold leading-tight tracking-[-0.025em] text-fg sm:text-[30px]"
@@ -76,9 +76,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             ))}
 
             {study.links?.length ? (
-              <div className="flex flex-col gap-4 rounded-[10px] border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 rounded-2xl shadow-card bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="label-mono text-subtle">{ui.exploreBuild.label}</p>
+                  <p className="label-caps text-subtle">{ui.exploreBuild.label}</p>
                   <p className="mt-1 text-[15px] text-fg">{ui.exploreBuild.text}</p>
                 </div>
                 <CaseStudyLinks links={study.links} />

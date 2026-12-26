@@ -1,6 +1,6 @@
 import { ArrowUpRight, FileText } from "lucide-react";
 import { contact, site, ui } from "@/data/portfolio";
-import { buttonClasses } from "@/components/ui/Button";
+import { buttonClasses, nudge } from "@/components/ui/Button";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Container, Eyebrow, StatusDot } from "@/components/ui/primitives";
@@ -9,7 +9,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-border py-20 sm:py-24">
       <Container>
-        <div className="relative overflow-hidden rounded-[12px] border border-border bg-surface">
+        <div className="relative overflow-hidden rounded-[20px] shadow-card bg-surface">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-fade-b" />
           <div className="relative px-6 py-12 sm:px-12 sm:py-16">
             <Eyebrow className="mb-5 flex items-center gap-2">
@@ -37,30 +37,30 @@ export function Contact() {
                   href={site.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonClasses({ variant: "secondary", className: "h-11" })}
+                  className={buttonClasses({ variant: "secondary", size: "lg" })}
                 >
                   <GitHubIcon />
                   GitHub
-                  <ArrowUpRight className="text-subtle" aria-hidden />
+                  <ArrowUpRight className={nudge.out} aria-hidden />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
                 <a
                   href={site.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonClasses({ variant: "secondary", className: "h-11" })}
+                  className={buttonClasses({ variant: "secondary", size: "lg" })}
                 >
                   <LinkedInIcon />
                   LinkedIn
-                  <ArrowUpRight className="text-subtle" aria-hidden />
+                  <ArrowUpRight className={nudge.out} aria-hidden />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
                 <a
                   href={site.resume}
                   download
-                  className={buttonClasses({ variant: "secondary", className: "h-11" })}
+                  className={buttonClasses({ variant: "secondary", size: "lg" })}
                 >
-                  <FileText aria-hidden />
+                  <FileText className={nudge.down} aria-hidden />
                   {ui.resume}
                 </a>
               </div>

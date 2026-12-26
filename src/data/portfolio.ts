@@ -79,6 +79,19 @@ export type CaseStudy = {
   sections: CaseStudySection[];
 };
 
+export type VisualDesign = {
+  src: string;
+  /** Original pixel size of the image. */
+  width: number;
+  height: number;
+  title: string;
+  description: string;
+  kind: string;
+  alt: string;
+  /** Details the camera zooms into, in random order. */
+  focus: { x: number; y: number; zoom: number }[];
+};
+
 export type Role = {
   role: string;
   org: string;
@@ -121,7 +134,8 @@ export const site = {
 
 export const navItems = [
   { label: "Work", href: "/#work", section: "work" },
-  { label: "How I Build", href: "/#how-i-build", section: "how-i-build" },
+  { label: "Visuals", href: "/#visual-design", section: "visual-design" },
+  { label: "How I Work", href: "/#how-i-work", section: "how-i-work" },
   { label: "Experience", href: "/#experience", section: "experience" },
 ] as const;
 
@@ -172,11 +186,10 @@ export const sections = {
     description:
       "From framing the problem to shipping the UI: a live product I designed and built, a high-trust fintech redesign, and 0-to-1 product advisory.",
   },
-  playground: {
-    eyebrow: "How I Build",
-    title: "Design × Code Playground",
-    description:
-      "A working component, not a screenshot. Switch density, accent tokens and data states. These are the decisions I make in Figma variables, running live in React.",
+  visual: {
+    eyebrow: "Visual Design",
+    title: "Interfaces, up close.",
+    description: "Dashboards, mobile apps and emails. Point at one to see it flat, or click to bring it closer.",
   },
   process: {
     eyebrow: "How I Work",
@@ -192,59 +205,113 @@ export const sections = {
   },
 };
 
-/* ─────────────────────── Design × Code Playground ─────────────────────── */
+/* ───────────────────────────── Visual Design ───────────────────────────── */
 
-export type SettlementStatus = "settled" | "pending" | "failed";
+// The ring looks best with five to eight designs.
+// To add one: put the image in /public/visual-design (about 2000px wide), then
+// list 3–5 details worth zooming into. `x` and `y` are the centre of the detail
+// in pixels on the original image; `zoom` of 1.8–2.3 stays sharp.
+export const visualDesigns: VisualDesign[] = [
+  {
+    src: "/visual-design/restaurant-order-list.webp",
+    width: 2000,
+    height: 1500,
+    title: "iTable.me",
+    description: "Order management for restaurants",
+    kind: "Web dashboard",
+    alt: "Restaurant order list with date and branch filters, order status counts and a table of orders",
+    focus: [
+      { x: 790, y: 684, zoom: 2.2 }, // status counts
+      { x: 1450, y: 430, zoom: 2.1 }, // filters and export
+      { x: 1480, y: 990, zoom: 2.1 }, // order table
+      { x: 400, y: 610, zoom: 2.1 }, // navigation
+    ],
+  },
+  {
+    src: "/visual-design/goal-investing-app.webp",
+    width: 2000,
+    height: 1500,
+    title: "Inv.Capital",
+    description: "Goal-based investing",
+    kind: "Mobile app",
+    alt: "Investing app screens: welcome, goal picker, rewards and an investment calculator",
+    focus: [
+      { x: 520, y: 290, zoom: 2.2 }, // returns banner
+      { x: 690, y: 680, zoom: 2.3 }, // bond card
+      { x: 1270, y: 720, zoom: 2.2 }, // rewards
+      { x: 1040, y: 140, zoom: 2.2 }, // goal picker
+      { x: 930, y: 1240, zoom: 2.2 }, // calculator
+    ],
+  },
+  {
+    src: "/visual-design/restaurant-sales-mobile.webp",
+    width: 2000,
+    height: 1203,
+    title: "iTable",
+    description: "Sales and profit at a glance",
+    kind: "Mobile dashboard",
+    alt: "Dark mobile dashboard with daily sales, daily profit and branch sales charts",
+    focus: [
+      { x: 1000, y: 470, zoom: 2.2 }, // branch sales chart
+      { x: 420, y: 330, zoom: 2.2 }, // daily totals
+      { x: 1000, y: 865, zoom: 2.2 }, // discounts and receipts
+      { x: 1580, y: 520, zoom: 2.2 }, // weekly and monthly
+    ],
+  },
+  {
+    src: "/visual-design/p2p-lending-review.webp",
+    width: 2000,
+    height: 1422,
+    title: "P2P Empire",
+    description: "Comparing P2P lending platforms",
+    kind: "Mobile web",
+    alt: "Mobile review page for a lending platform with ratings, features and highlights",
+    focus: [
+      { x: 460, y: 190, zoom: 2.2 }, // review header
+      { x: 400, y: 640, zoom: 2.1 }, // summary card
+      { x: 1010, y: 420, zoom: 2.2 }, // ratings
+      { x: 1600, y: 590, zoom: 2.2 }, // table of contents
+      { x: 960, y: 960, zoom: 2.2 }, // features
+    ],
+  },
+  {
+    src: "/visual-design/sip-emails.webp",
+    width: 1600,
+    height: 1200,
+    title: "SIP updates",
+    description: "Confirming a monthly investment",
+    kind: "Email",
+    alt: "Investment emails: a four-step guide and a confirmation with fund details",
+    focus: [
+      { x: 1290, y: 430, zoom: 2.1 }, // illustration
+      { x: 830, y: 440, zoom: 2 }, // headline
+      { x: 1045, y: 900, zoom: 1.8 }, // fund table
+      { x: 330, y: 190, zoom: 2 }, // first steps
+    ],
+  },
+  {
+    src: "/visual-design/food-allergen-checker.webp",
+    width: 1600,
+    height: 1200,
+    title: "Allergen checker",
+    description: "Food safety and ESG ratings",
+    kind: "Mobile app",
+    alt: "Food scanner screens showing allergens found, ESG rating and alternative products",
+    focus: [
+      { x: 290, y: 430, zoom: 2 }, // ESG rating
+      { x: 800, y: 280, zoom: 2.3 }, // welcome banner
+      { x: 1310, y: 640, zoom: 2 }, // allergens found
+      { x: 290, y: 690, zoom: 2 }, // alternatives
+    ],
+  },
+];
 
-export const playground = {
-  frameLabel: "FintechCard / Settlements",
-  componentName: "FintechCard",
-  // Fictional demo data: these companies are made up.
-  sample: {
-    title: "Net settlements",
-    period: "Last 7 days",
-    currency: "INR",
-    total: 4820500,
-    deltaPct: 4.8,
-    lastSynced: "09:41 IST",
-    series: [31, 34, 33, 37, 35, 40, 38, 43, 41, 46, 44, 49, 47, 52],
-    rows: [
-      { id: "STL-2041", counterparty: "Kaveri Textiles", status: "settled", amount: 124500 },
-      { id: "STL-2040", counterparty: "Coromandel Freight", status: "pending", amount: 86200 },
-      { id: "STL-2039", counterparty: "Mehta & Sons", status: "settled", amount: 312000 },
-      { id: "STL-2038", counterparty: "Palar Agro Co.", status: "failed", amount: 45750 },
-      { id: "STL-2037", counterparty: "Sundar Retail", status: "settled", amount: 198300 },
-    ] satisfies {
-      id: string;
-      counterparty: string;
-      status: SettlementStatus;
-      amount: number;
-    }[],
-  },
-  controls: { density: "Density", accent: "Accent token", state: "Edge state" },
-  copy: {
-    columns: ["Counterparty", "Status", "Amount"],
-    statuses: { settled: "Settled", pending: "Pending", failed: "Failed" },
-    deltaLabel: "vs. last week",
-    stale: "Stale",
-    lastSynced: "Last synced",
-    synced: "Synced",
-    syncing: "Syncing…",
-    noActivity: "No activity this period",
-    viewAll: "View all",
-    viewReport: "View report",
-    empty: {
-      title: "No settlements yet",
-      text: "Settlements appear here as soon as your first payout clears.",
-      action: "Change date range",
-    },
-    error: {
-      title: "Couldn’t refresh settlements",
-      text: "The bank gateway timed out. You’re seeing data from the last sync. Balances are not affected.",
-      code: "ERR_GATEWAY_TIMEOUT",
-      action: "Retry",
-    },
-  },
+export const carousel = {
+  label: "Visual design work",
+  previous: "Previous design",
+  next: "Next design",
+  play: "Play motion",
+  pause: "Pause motion",
 };
 
 /* ───────────────────────────── How I Work ───────────────────────────── */

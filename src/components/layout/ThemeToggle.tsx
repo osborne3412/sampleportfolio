@@ -38,12 +38,12 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label="Toggle light and dark theme"
       title="Toggle theme"
       className={cn(
-        "inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-elevated hover:text-fg",
+        "group/theme inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted transition duration-200 ease-out hover:bg-elevated hover:text-fg active:scale-95",
         className,
       )}
     >
-      <Sun className="hidden size-4 dark:block" aria-hidden />
-      <Moon className="size-4 dark:hidden" aria-hidden />
+      <Sun className="hidden size-4 transition-transform duration-300 ease-out group-hover/theme:rotate-90 dark:block" aria-hidden />
+      <Moon className="size-4 transition-transform duration-300 ease-out group-hover/theme:-rotate-12 dark:hidden" aria-hidden />
     </button>
   );
 }
