@@ -39,7 +39,7 @@ export function HowIWork() {
                 <h3 className="mt-8 text-[17px] font-semibold tracking-[-0.015em] text-fg">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-muted">{step.text}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{step.text}</p>
                 <div className="mt-auto pt-8">
                   <p className="label-caps mb-2.5 text-[10px] text-subtle">{ui.outputs}</p>
                   <ul className="flex flex-wrap gap-1.5">
@@ -64,7 +64,7 @@ export function HowIWork() {
               {toolkit.map((group) => (
                 <div key={group.group}>
                   <dt className="mb-2 text-[13px] font-medium text-fg">{group.group}</dt>
-                  <dd className="text-[13px] leading-relaxed text-muted">
+                  <dd className="text-[14px] leading-relaxed text-muted">
                     {group.items.join(" · ")}
                   </dd>
                 </div>

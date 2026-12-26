@@ -10,7 +10,7 @@ export function NextProject({ study }: { study: CaseStudy }) {
     >
       <div>
         <p className="label-caps text-subtle">{ui.nextCaseStudy}</p>
-        <p className="mt-2 text-[20px] font-semibold tracking-[-0.02em] text-fg sm:text-[24px]">
+        <p className="mt-2 font-title text-[20px] font-semibold tracking-[-0.02em] text-fg sm:text-[24px]">
           {study.title}
         </p>
         <p className="mt-1 text-[14px] text-muted">{study.badge}</p>

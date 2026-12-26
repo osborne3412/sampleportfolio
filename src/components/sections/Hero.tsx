@@ -33,7 +33,7 @@ export function Hero() {
           {hero.headline.lead} <span className="text-subtle">{hero.headline.emphasis}</span>
         </h1>
 
-        <p className="mt-6 max-w-[60ch] text-[16px] leading-relaxed text-muted sm:text-[17px] motion-safe:animate-fade-up motion-safe:[animation-delay:120ms]">
+        <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-muted sm:text-[18px] motion-safe:animate-fade-up motion-safe:[animation-delay:120ms]">
           {hero.subheadline}
         </p>
 
@@ -67,7 +67,7 @@ export function Hero() {
                   {Icon ? <Icon className="size-3.5 transition-colors duration-200 ease-out group-hover:text-accent" aria-hidden /> : null}
                   {item.label}
                 </dt>
-                <dd className="text-[14px] leading-snug text-fg">{item.value}</dd>
+                <dd className="text-[15px] leading-snug text-fg">{item.value}</dd>
               </div>
             );
           })}

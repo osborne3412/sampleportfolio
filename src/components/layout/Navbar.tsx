@@ -12,7 +12,7 @@ import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { StatusDot } from "@/components/ui/primitives";
 import { ThemeToggle } from "./ThemeToggle";
 
-const SECTION_IDS = [...navItems.map((item) => item.section), "contact"];
+const SECTION_IDS = [...navItems.map((item) => item.section), "articles", "contact"];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -44,7 +44,7 @@ export function Navbar() {
           <Link
             href="/"
             onClick={close}
-            className="rounded text-[15px] font-semibold tracking-[-0.02em] text-fg"
+            className="rounded font-title text-[15px] font-semibold tracking-[-0.02em] text-fg"
           >
             {site.name}
           </Link>

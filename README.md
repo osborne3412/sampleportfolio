@@ -23,6 +23,8 @@ chip, so gaps are visible in the browser too.
   16:9 placeholder frame tells you what to drop in.
 - **Visual design ring:** add images to `public/visual-design/` and an entry to `visualDesigns`,
   including the details to zoom into.
+- **Articles:** edit `articles`. Set `href` to make a card clickable and `cover.src` for its image.
+  An empty list hides the section.
 - **Resume:** add `public/resume.pdf`.
 - **New case study:** add an object to `caseStudies`. The `/work/[slug]` page, homepage card,
   sitemap and "next case study" link update automatically. Sections are built from typed
@@ -41,7 +43,7 @@ src/
 │   ├── sitemap.ts · robots.ts · icon.svg · not-found.tsx
 ├── components/
 │   ├── layout/                 # Navbar, ThemeToggle, Footer
-│   ├── sections/               # Hero, SelectedWork, HowIWork, Experience, Contact
+│   ├── sections/               # Hero, SelectedWork, HowIWork, Experience, Articles, Contact
 │   ├── visual-design/          # isometric ring of glass cards with UI work
 │   ├── case-study/             # header, block renderer, table of contents, next project
 │   └── ui/                     # Button, primitives, MediaFrame, RichText, CopyEmailButton, BrandIcons

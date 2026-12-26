@@ -73,7 +73,7 @@ export function SectionHeading({
           {title}
         </h2>
         {description ? (
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-3 text-[16px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {aside ? <div className="shrink-0">{aside}</div> : null}

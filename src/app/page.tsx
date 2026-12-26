@@ -1,3 +1,4 @@
+import { Articles } from "@/components/sections/Articles";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
@@ -20,6 +21,7 @@ export default function HomePage() {
       </section>
       <HowIWork />
       <Experience />
+      <Articles />
       <Contact />
     </>
   );

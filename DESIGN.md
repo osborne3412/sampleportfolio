@@ -27,10 +27,11 @@ product work. Light is an **editorial off-white**. The choice is saved to
 
 ## Typography
 
-- **General Sans** for everything, loaded from Fontshare's CSS API in `src/app/layout.tsx`. The
-  font files aren't in this repo because their licence limits redistribution.
+- **General Sans** for titles (`h1`–`h3`, `font-title`). **Satoshi** for everything else (`font-sans`).
+  Both load from Fontshare's CSS API in `src/app/layout.tsx`; the files aren't in this repo because
+  their licence limits redistribution.
 - Scale: display 40 / 52 / 64px (−0.03em), section titles 28–32px (−0.025em),
-  body 15–17px with a 1.6–1.75 line height, labels 10–11px uppercase with +0.06em tracking (`label-caps`).
+  body 15–18px with a 1.6–1.75 line height, labels 10–11px uppercase with +0.06em tracking (`label-caps`).
 - Numbers in data UI use `tabular-nums`.
 
 ## Spacing, shape, motion

@@ -95,7 +95,9 @@
   --color-negative: var(--negative);
   --color-warning: var(--warning);
 
-  --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* General Sans second: Satoshi has no ₹. */
+  --font-sans: "Satoshi", "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --shadow-card: var(--shadow-card);
   --shadow-card-hover: var(--shadow-card-hover);
@@ -148,6 +150,12 @@
 
   body {
     font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title);
   }
 
   ::selection {

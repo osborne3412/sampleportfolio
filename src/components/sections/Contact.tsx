@@ -25,7 +25,7 @@ export function Contact() {
               <span className="text-accent">{contact.headline.emphasis}</span>
             </h2>
 
-            <p className="mt-5 max-w-[56ch] text-[15px] leading-relaxed text-muted">
+            <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-muted">
               {contact.description}
             </p>
 

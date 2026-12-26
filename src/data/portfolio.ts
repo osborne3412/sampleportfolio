@@ -79,6 +79,19 @@ export type CaseStudy = {
   sections: CaseStudySection[];
 };
 
+export type Article = {
+  title: string;
+  /** One or two sentences on what the reader gets. */
+  summary: string;
+  /** e.g. "Mar 2026" */
+  date: string;
+  /** e.g. "5 min read" */
+  readTime: string;
+  /** Link to the article. While empty, the card shows as a placeholder and isn't clickable. */
+  href: string;
+  cover: Media;
+};
+
 export type VisualDesign = {
   src: string;
   /** Original pixel size of the image. */
@@ -200,6 +213,11 @@ export const sections = {
     title: "Background",
     description:
       "Fintech and SaaS product design across Indian startups, an international agency and independent consulting.",
+  },
+  articles: {
+    eyebrow: "Articles",
+    title: "Notes from the work.",
+    description: "Writing on product design, design systems and building with AI.",
   },
 };
 
@@ -418,6 +436,8 @@ export const ui = {
   skipToContent: "Skip to content",
   caseStudiesCount: "case studies",
   readCaseStudy: "Read case study",
+  readArticle: "Read article",
+  comingSoon: "Coming soon",
   outcome: "Outcome",
   outputs: "Outputs",
   toolkit: "Toolkit",
@@ -436,6 +456,49 @@ export const ui = {
     cta: "Back to home",
   },
 };
+
+/* ───────────────────────────── Articles ───────────────────────────── */
+
+// TODO: Replace with your articles. Put cover images in /public/articles and set
+// `cover.src` (e.g. "/articles/my-post.png"). Leave the list empty to hide the section.
+export const articles: Article[] = [
+  {
+    title: "[TODO: article 1 title]",
+    summary: "[TODO: one or two sentences on what the reader will learn]",
+    date: "[TODO: date]",
+    readTime: "[TODO: read time]",
+    href: "",
+    cover: {
+      alt: "Article 1 cover",
+      placeholder: "Article cover image",
+      hint: "1600 × 900 · PNG or JPG",
+    },
+  },
+  {
+    title: "[TODO: article 2 title]",
+    summary: "[TODO: one or two sentences on what the reader will learn]",
+    date: "[TODO: date]",
+    readTime: "[TODO: read time]",
+    href: "",
+    cover: {
+      alt: "Article 2 cover",
+      placeholder: "Article cover image",
+      hint: "1600 × 900 · PNG or JPG",
+    },
+  },
+  {
+    title: "[TODO: article 3 title]",
+    summary: "[TODO: one or two sentences on what the reader will learn]",
+    date: "[TODO: date]",
+    readTime: "[TODO: read time]",
+    href: "",
+    cover: {
+      alt: "Article 3 cover",
+      placeholder: "Article cover image",
+      hint: "1600 × 900 · PNG or JPG",
+    },
+  },
+];
 
 /* ────────────────────────────── Contact ────────────────────────────── */
 

@@ -44,7 +44,7 @@ export function Experience() {
                 <p className="mt-0.5 text-[14px] text-muted">
                   {item.org} <span className="text-subtle">·</span> {item.location}
                 </p>
-                <p className="mt-3 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+                <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted">
                   {item.summary}
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1" aria-label="Focus areas">
@@ -73,7 +73,7 @@ export function Experience() {
               {education.institution ? (
                 <p className="mt-0.5 text-[14px] text-muted">{education.institution}</p>
               ) : null}
-              <p className="mt-3 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+              <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted">
                 {education.summary}
               </p>
             </div>

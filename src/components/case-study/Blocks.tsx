@@ -9,7 +9,7 @@ export function BlockRenderer({ block }: { block: Block }) {
   switch (block.type) {
     case "paragraph":
       return (
-        <p className="max-w-[68ch] text-[16px] leading-[1.75] text-muted">
+        <p className="max-w-[68ch] text-[17px] leading-[1.7] text-muted">
           <RichText text={block.text} />
         </p>
       );
@@ -18,7 +18,7 @@ export function BlockRenderer({ block }: { block: Block }) {
       return (
         <ul className="max-w-[68ch] space-y-2.5">
           {block.items.map((item) => (
-            <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-muted">
+            <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-muted">
               <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden />
               <span>
                 <RichText text={item} />
@@ -42,7 +42,7 @@ export function BlockRenderer({ block }: { block: Block }) {
               <h3 className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-fg">
                 {item.title}
               </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
                 <RichText text={item.text} />
               </p>
             </div>
@@ -63,7 +63,7 @@ export function BlockRenderer({ block }: { block: Block }) {
               </span>
               <div className="pt-0.5">
                 <h3 className="text-[15px] font-semibold text-fg">{item.title}</h3>
-                <p className="mt-1 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+                <p className="mt-1 max-w-[62ch] text-[15px] leading-relaxed text-muted">
                   <RichText text={item.text} />
                 </p>
               </div>

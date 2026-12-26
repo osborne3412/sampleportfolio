@@ -297,7 +297,7 @@ export function DesignOrbit() {
       <Container>
         <div className="mx-auto mt-6 flex max-w-[820px] items-start justify-between gap-5">
           <div aria-live={open?.pinned ? "polite" : "off"} className="min-w-0">
-            <p className="text-[15px] font-medium text-fg">{current.title}</p>
+            <p className="font-title text-[16px] font-medium text-fg">{current.title}</p>
             <p className="mt-0.5 text-[14px] text-muted">{current.description}</p>
             <p className="label-caps mt-2 text-subtle">{current.kind}</p>
           </div>
