@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn, isExternal } from "@/lib/utils";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "linkedin";
 type Size = "sm" | "md" | "lg" | "icon";
 
 // Adapted from AlignUI's FancyButton (MIT, © 2024 Doğukan Çavuş):
@@ -16,6 +16,8 @@ const variants: Record<Variant, string> = {
     "bg-fg text-canvas shadow-primary after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-[inherit] after:bg-(image:--sheen) after:opacity-[.16] after:transition-opacity after:duration-200 after:ease-out hover:after:opacity-[.3]",
   // Raised at rest; settles flat into the page on hover.
   secondary: "bg-surface text-muted shadow-secondary hover:bg-elevated hover:text-fg hover:shadow-none",
+  // Secondary at rest, LinkedIn's brand blue on hover.
+  linkedin: "bg-surface text-muted shadow-secondary hover:bg-[#0a66c2] hover:text-white hover:shadow-none",
 };
 
 const sizes: Record<Size, string> = {

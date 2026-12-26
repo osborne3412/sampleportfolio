@@ -111,8 +111,7 @@ export const site = {
     "Product Designer who thinks in systems and ships in code. 3+ years designing fintech and SaaS products, from Figma systems to working React prototypes built with Claude Code.",
   // TODO: Replace with your production domain after the first Vercel deploy (used for SEO, sitemap + social cards).
   url: "https://osborne-portfolio.vercel.app",
-  // TODO: Replace with your real email address.
-  email: "your-email@example.com",
+  email: "osborneadesign@gmail.com",
   location: "Chennai, India",
   availability: {
     label: "Available Immediately • Open to Relocation",
@@ -122,8 +121,7 @@ export const site = {
     "Immediate Joiner • Open to Bengaluru, Mumbai, Pune, Hyderabad, Gurugram, Chennai & Remote",
   social: {
     github: "https://github.com/osborne3412",
-    // TODO: Replace with your LinkedIn profile URL.
-    linkedin: "https://www.linkedin.com/in/your-handle",
+    linkedin: "https://www.linkedin.com/in/osborneadesign/",
   },
   // TODO: Add your resume PDF at /public/resume.pdf (the file name must match this path).
   resume: "/resume.pdf",

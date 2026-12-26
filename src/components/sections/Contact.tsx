@@ -1,7 +1,7 @@
 import { ArrowUpRight, FileText } from "lucide-react";
 import { contact, site, ui } from "@/data/portfolio";
 import { buttonClasses, nudge } from "@/components/ui/Button";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { LinkedInIcon } from "@/components/ui/BrandIcons";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Container, Eyebrow, StatusDot } from "@/components/ui/primitives";
 
@@ -34,21 +34,10 @@ export function Contact() {
 
               <div className="flex flex-wrap gap-2">
                 <a
-                  href={site.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonClasses({ variant: "secondary", size: "lg" })}
-                >
-                  <GitHubIcon />
-                  GitHub
-                  <ArrowUpRight className={nudge.out} aria-hidden />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-                <a
                   href={site.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonClasses({ variant: "secondary", size: "lg" })}
+                  className={buttonClasses({ variant: "linkedin", size: "lg" })}
                 >
                   <LinkedInIcon />
                   LinkedIn
