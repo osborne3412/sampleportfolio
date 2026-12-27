@@ -21,9 +21,10 @@ chip, so gaps are visible in the browser too.
 - **Images / GIFs:** put files in `public/work/<project>/…` and set `src` on the matching
   `cover` or `media` entry (e.g. `src: "/work/weather/cover.png"`). Until then, a labelled
   16:9 placeholder frame tells you what to drop in.
-- **Visual design ring:** add images to `public/visual-design/` and an entry to `visualDesigns`,
-  including the details to zoom into.
-- **Articles:** edit `articles`. Set `href` to make a card clickable and `cover.src` for its image.
+- **Visual design gallery:** titles are in `gallery`, screens in `public/visual-design/`, and each
+  card's animation in `src/components/visual-design/` (`scenes.tsx` and `gallery.css`).
+  Replace client names in a design before adding it: this repo is public.
+- **Articles:** edit `articles`. Set `href` to make a row clickable.
   An empty list hides the section.
 - **Resume:** add `public/resume.pdf`.
 - **New case study:** add an object to `caseStudies`. The `/work/[slug]` page, homepage card,
@@ -44,7 +45,7 @@ src/
 ├── components/
 │   ├── layout/                 # Navbar, ThemeToggle, Footer
 │   ├── sections/               # Hero, PixelGrid, SelectedWork, Experience, Articles, Contact
-│   ├── visual-design/          # isometric ring of glass cards with UI work
+│   ├── visual-design/          # glass card gallery with animated UI scenes
 │   ├── case-study/             # header, block renderer, table of contents, next project
 │   └── ui/                     # Button, primitives, MediaFrame, RichText, CopyEmailButton, BrandIcons
 ├── data/portfolio.ts           # ← all content

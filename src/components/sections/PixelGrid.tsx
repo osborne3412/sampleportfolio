@@ -2,20 +2,56 @@
 
 import { useEffect, useRef } from "react";
 
-const STEP = 150; // ms between blocks as a trail grows
-const HOLD = 1100; // ms a trail block stays lit before it fades
+const STEP = 110; // ms between blocks as a pattern draws
+const HOLD = 1000; // ms a finished pattern stays before it fades
+const TRAIL_HOLD = 1100; // ms a trail block stays lit, so the tail fades while the front moves
 const CURSOR_HOLD = 260; // same, behind the cursor
-const PAUSE = 1400; // ms between trails
+const PAUSE = 1300; // ms between patterns
 const RESUME_AFTER = 900; // ms after the cursor leaves
-const LENGTH = { min: 7, max: 12 }; // blocks per trail
 const SAMPLE = 8; // px between checks along a cursor stroke, so fast moves leave no gaps
+const ZONES = { columns: 4, rows: 3 }; // every zone gets a turn before any repeats
+
+/** Drawn left to right. Add a shape by sketching it here. */
+const SHAPES = [
+  [".##.##.", "#..#..#", "#.....#", ".#...#.", "..#.#..", "...#..."], // heart
+  ["......#", ".....#.", "#...#..", ".#.#...", "..#...."], // tick
+  ["..#..", ".#.#.", "#...#", ".#.#.", "..#.."], // diamond
+  ["..#...#..", ".#.....#.", "#.......#", ".#.....#.", "..#...#.."], // code brackets
+  ["#....", "##...", "#.#..", "#..#.", "#.###", "##...", "#...."], // cursor
+  ["..#..", "..#..", "#####", "..#..", "..#.."], // plus
+  ["####", "#..#", "#..#", "####"], // frame
+  ["...#...", "....#..", "#######", "....#..", "...#..."], // arrow
+  [".#...#.", ".......", "#.....#", ".#...#.", "..###.."], // smile
+  [".#...#...", "#.#.#.#.#", "...#...#."], // wave
+];
 
 type Block = [column: number, row: number];
 
+const random = (max: number) => Math.floor(Math.random() * max);
+
+function shape(): Block[] {
+  const rows = SHAPES[random(SHAPES.length)];
+  const blocks = rows.flatMap((line, row) => [...line].flatMap((mark, column): Block[] => (mark === "#" ? [[column, row]] : [])));
+  return blocks.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+
+/** A staircase: mostly diagonal, with the odd straight step. */
+function trail(): Block[] {
+  const dx = Math.random() < 0.5 ? 1 : -1;
+  const dy = Math.random() < 0.5 ? 1 : -1;
+  const blocks: Block[] = [[0, 0]];
+  for (let left = 6 + random(4); left > 0; left--) {
+    const [column, row] = blocks[blocks.length - 1];
+    const roll = Math.random();
+    blocks.push([column + (roll > 0.92 ? 0 : dx), row + (roll < 0.08 ? 0 : dy)]);
+  }
+  return blocks;
+}
+
 /**
- * Hero backdrop. Trails of blocks climb across the grid one at a time; while a
- * mouse is over the hero the trail follows the cursor instead. Block size,
- * colours and fade times live in globals.css (.pixel-grid).
+ * Hero backdrop. Trails and small shapes draw themselves one at a time, spread
+ * evenly over the hero; while a mouse is over it, a trail follows the cursor
+ * instead. Block size, colours and fade times are in globals.css (.pixel-grid).
  */
 export function PixelGrid() {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,8 +64,9 @@ export function PixelGrid() {
     const cells = new Map<string, HTMLElement>();
     const holds = new Map<HTMLElement, number>();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let width = 1;
-    let height = 1;
+    let edges = { x: [0, 1], y: [0, 1] }; // whole-pixel block edges, first to last
+    let copy: DOMRect[] = [];
+    let zones: number[] = [];
     let visible = true;
     let timer = 0;
     let head: HTMLElement | null = null; // brightest block, at the front of the trail
@@ -42,8 +79,14 @@ export function PixelGrid() {
       if (!cell) {
         cell = document.createElement("span");
         cell.className = "pixel";
-        cell.style.left = `${column * width}px`;
-        cell.style.top = `${row * height}px`;
+        const [left, right] = [edges.x[column], edges.x[column + 1]];
+        const [top, bottom] = [edges.y[row], edges.y[row + 1]];
+        cell.style.cssText = `left:${left}px;top:${top}px;width:${right - left + 1}px;height:${bottom - top + 1}px`;
+        const box = grid!.getBoundingClientRect();
+        const behindCopy = copy.some(
+          (c) => box.left + left < c.right && box.left + right > c.left && box.top + top < c.bottom && box.top + bottom > c.top,
+        );
+        if (behindCopy) cell.dataset.soft = "";
         grid!.append(cell);
         void cell.offsetWidth; // commit the unlit state so the first fade-in runs
         cells.set(key, cell);
@@ -75,63 +118,47 @@ export function PixelGrid() {
       cells.forEach(fade);
     }
 
-    /** Blocks that don't touch the copy, so trails never run behind the text. */
-    function clearBlocks() {
-      const box = grid!.getBoundingClientRect();
-      const copy = [...hero!.querySelectorAll("[data-hero-copy]")].map((el) => el.getBoundingClientRect());
-      const blocks = new Map<string, Block>();
-      for (let column = 0; (column + 0.5) * width < box.width; column++) {
-        for (let row = 0; (row + 0.5) * height < box.height; row++) {
-          const x = box.left + column * width;
-          const y = box.top + row * height;
-          if (!copy.some((c) => x < c.right && x + width > c.left && y < c.bottom && y + height > c.top)) {
-            blocks.set(`${column}:${row}`, [column, row]);
-          }
-        }
+    /** A trail or shape, placed so its centre lands in the next zone and all of it fits. */
+    function nextPattern() {
+      const isTrail = Math.random() < 0.45;
+      const blocks = isTrail ? trail() : shape();
+      if (zones.length === 0) {
+        zones = Array.from({ length: ZONES.columns * ZONES.rows }, (_, index) => index).sort(() => Math.random() - 0.5);
       }
-      return blocks;
+      const zone = zones.pop()!;
+      const place = (axis: 0 | 1, slot: number, slots: number, total: number) => {
+        const values = blocks.map((block) => block[axis]);
+        const low = Math.min(...values);
+        const size = Math.max(...values) - low + 1;
+        const start = Math.round(((slot + Math.random()) / slots) * total - size / 2);
+        return Math.max(0, Math.min(total - size, start)) - low;
+      };
+      const columns = edges.x.length - 1;
+      const rows = edges.y.length - 1;
+      const x = place(0, zone % ZONES.columns, ZONES.columns, columns);
+      const y = place(1, Math.floor(zone / ZONES.columns), ZONES.rows, rows);
+      const placed = blocks
+        .map(([column, row]): Block => [column + x, row + y])
+        .filter(([column, row]) => column >= 0 && row >= 0 && column < columns && row < rows);
+      return { blocks: placed, hold: isTrail ? TRAIL_HOLD : placed.length * STEP + HOLD };
     }
 
-    /** A random staircase: mostly diagonal, with the odd straight step. */
-    function randomTrail() {
-      const blocks = clearBlocks();
-      const starts = [...blocks.values()];
-      const length = LENGTH.min + Math.floor(Math.random() * (LENGTH.max - LENGTH.min + 1));
-      let best: Block[] = [];
-      for (let attempt = 0; attempt < 40 && best.length < length && starts.length > 0; attempt++) {
-        const dx = Math.random() < 0.5 ? 1 : -1;
-        const dy = Math.random() < 0.7 ? -1 : 1;
-        const trail: Block[] = [starts[Math.floor(Math.random() * starts.length)]];
-        let straight = false;
-        while (trail.length < length) {
-          const [column, row] = trail[trail.length - 1];
-          const moves: Block[] = [[dx, dy]];
-          if (!straight && Math.random() > 0.85) moves.unshift(Math.random() < 0.5 ? [dx, 0] : [0, dy]);
-          // Phones have too few free rows for a full diagonal, so let the trail run along them.
-          if (attempt >= 30) moves.push([dx, 0], [0, dy]);
-          const next = moves.map(([x, y]) => blocks.get(`${column + x}:${row + y}`)).find(Boolean);
-          if (!next) break;
-          straight = next[0] === column || next[1] === row;
-          trail.push(next);
-        }
-        if (trail.length > best.length) best = trail;
+    function draw({ blocks, hold }: ReturnType<typeof nextPattern>, index = 0) {
+      if (index === blocks.length) {
+        head?.removeAttribute("data-head");
+        return schedule(hold + PAUSE);
       }
-      return best;
-    }
-
-    function grow(trail: Block[], index = 0) {
-      if (index === trail.length) return schedule(PAUSE);
-      const cell = cellAt(...trail[index]);
+      const cell = cellAt(...blocks[index]);
       light(cell);
-      fadeAfter(cell, HOLD);
-      timer = window.setTimeout(() => grow(trail, index + 1), STEP);
+      fadeAfter(cell, hold);
+      timer = window.setTimeout(() => draw({ blocks, hold }, index + 1), STEP);
     }
 
     function schedule(delay: number) {
       window.clearTimeout(timer);
       if (reduced.matches) return;
       timer = window.setTimeout(() => {
-        if (visible && !document.hidden) grow(randomTrail());
+        if (visible && !document.hidden) draw(nextPattern());
         else schedule(PAUSE);
       }, delay);
     }
@@ -139,8 +166,8 @@ export function PixelGrid() {
     function start() {
       window.clearTimeout(timer);
       fadeAll();
-      // Reduced motion: one trail, already drawn, that stays put.
-      if (reduced.matches) randomTrail().forEach((block) => light(cellAt(...block)));
+      // Reduced motion: one pattern, already drawn, that stays put.
+      if (reduced.matches) nextPattern().blocks.forEach((block) => light(cellAt(...block)));
       else schedule(500);
     }
 
@@ -157,7 +184,10 @@ export function PixelGrid() {
       for (let step = 1; step <= steps; step++) {
         const x = from.x + ((to.x - from.x) * step) / steps;
         const y = from.y + ((to.y - from.y) * step) / steps;
-        const cell = cellAt(Math.floor(x / width), Math.floor(y / height));
+        const column = edges.x.findLastIndex((edge) => edge <= x);
+        const row = edges.y.findLastIndex((edge) => edge <= y);
+        if (column < 0 || row < 0 || column > edges.x.length - 2 || row > edges.y.length - 2) continue;
+        const cell = cellAt(column, row);
         if (cell === current) continue;
         light(cell);
         if (current) fadeAfter(current, CURSOR_HOLD);
@@ -184,11 +214,34 @@ export function PixelGrid() {
       last = null;
     }
 
+    /** Fits whole blocks to the hero, so no row or column is cut short. */
+    function fit() {
+      const style = getComputedStyle(grid!);
+      const split = (length: number, target: number) => {
+        const count = Math.max(1, Math.round(length / target));
+        return Array.from({ length: count + 1 }, (_, index) => Math.round((index * length) / count));
+      };
+      const { clientWidth, clientHeight } = grid!;
+      edges = {
+        x: split(clientWidth, parseFloat(style.getPropertyValue("--pixel-w"))),
+        y: split(clientHeight, parseFloat(style.getPropertyValue("--pixel-h"))),
+      };
+      copy = [...hero!.querySelectorAll("[data-hero-copy]")].map((el) => el.getBoundingClientRect());
+      const line = (css: string) => {
+        const el = document.createElement("span");
+        el.className = "pixel-line";
+        el.style.cssText = css;
+        return el;
+      };
+      grid!.replaceChildren(
+        ...edges.x.slice(1, -1).map((x) => line(`left:${x}px;top:0;width:1px;height:100%`)),
+        ...edges.y.slice(1, -1).map((y) => line(`top:${y}px;left:0;height:1px;width:100%`)),
+      );
+    }
+
     const resize = new ResizeObserver(() => {
-      const style = getComputedStyle(grid);
-      width = parseFloat(style.getPropertyValue("--pixel-w"));
-      height = parseFloat(style.getPropertyValue("--pixel-h"));
       clear();
+      fit();
       start();
     });
     const seen = new IntersectionObserver(([entry]) => {

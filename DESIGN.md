@@ -40,14 +40,14 @@ product work. Light is an **editorial off-white**. The choice is saved to
 - Sections: 96px vertical padding on desktop, 80px on mobile.
 - Radius: 10px controls, 16px grids, 20px cards and panels, full for pills.
 - Hairline bento grids use a 1px `gap` over `bg-border`.
-- Hero backdrop (`PixelGrid`): 80 × 50px hairline blocks (48 × 30 on phones). Green trails of 7–12 blocks grow one
-  at a time, clear of the copy; under a mouse the trail follows the cursor. Colours are in `.pixel-grid`.
+- Hero backdrop (`PixelGrid`): blocks of about 64 × 40px (38 × 24 on phones), fitted so rows and columns are never
+  cut. Green trails and small shapes draw one at a time, spread over the whole hero and dimmed behind the copy;
+  under a mouse a trail follows the cursor. Shapes are sketched at the top of the file, colours are in `.pixel-grid`.
 - No eyebrow labels above section titles.
 - Motion: 200ms ease-out for controls, 300ms for card shadows. All animation and smooth scrolling
   is disabled under `prefers-reduced-motion`.
-- Exception: the visual design ring turns slowly (44s a lap) at an isometric angle, and the flat
-  card's camera drifts between details (1.8s a move). Both stop off screen and can be paused.
-- Glass (`glass-card`) is reserved for that ring. Everything else stays solid.
+- Exception: gallery scenes loop for 10–22s. They run only on screen and can be paused.
+- Glass (`glass-tile`) is reserved for the gallery. Everything else stays solid.
 
 ## Shadows, buttons and micro interactions
 
@@ -68,7 +68,6 @@ FancyButton. Shadows are layered: a 1px ring instead of a border, a lit edge, th
 ## Accessibility
 
 - Skip link, semantic landmarks, one `h1` per page.
-- Ring cards are buttons: Tab turns each one flat, Escape puts it back. It has previous, next and
-  pause buttons, and stays still under reduced motion.
+- Each gallery scene is one labelled image. A button pauses them all, and reduced motion shows them still.
 - Live regions announce the "email copied" status.
 - Every icon-only button has an `aria-label`. Decorative SVGs are `aria-hidden`.
