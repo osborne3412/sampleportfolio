@@ -9,7 +9,6 @@ export function Experience() {
       <Container>
         <SectionHeading
           id="experience-title"
-          eyebrow={sections.experience.eyebrow}
           title={sections.experience.title}
           description={sections.experience.description}
         />
@@ -47,13 +46,6 @@ export function Experience() {
                 <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted">
                   {item.summary}
                 </p>
-                <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1" aria-label="Focus areas">
-                  {item.tags.map((tag) => (
-                    <li key={tag} className="tabular-nums text-[11px] text-subtle">
-                      #{tag.toLowerCase().replace(/\s+/g, "-")}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </li>
           ))}

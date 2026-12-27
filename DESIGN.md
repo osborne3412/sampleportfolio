@@ -40,6 +40,9 @@ product work. Light is an **editorial off-white**. The choice is saved to
 - Sections: 96px vertical padding on desktop, 80px on mobile.
 - Radius: 10px controls, 16px grids, 20px cards and panels, full for pills.
 - Hairline bento grids use a 1px `gap` over `bg-border`.
+- Hero backdrop (`PixelGrid`): 160 × 63px hairline blocks, green when lit. One lights every 1.3s, clear of the
+  copy; under a mouse they follow the cursor, 0.35s in and 1.4s out. Colours are in `.pixel-grid`.
+- No eyebrow labels above section titles.
 - Motion: 200ms ease-out for controls, 300ms for card shadows. All animation and smooth scrolling
   is disabled under `prefers-reduced-motion`.
 - Exception: the visual design ring turns slowly (44s a lap) at an isometric angle, and the flat

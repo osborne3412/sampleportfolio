@@ -2,7 +2,6 @@ import { Articles } from "@/components/sections/Articles";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
-import { HowIWork } from "@/components/sections/HowIWork";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import { DesignOrbit } from "@/components/visual-design/DesignOrbit";
@@ -19,7 +18,6 @@ export default function HomePage() {
         </Container>
         <DesignOrbit />
       </section>
-      <HowIWork />
       <Experience />
       <Articles />
       <Contact />

@@ -15,15 +15,6 @@
 
 /* ────────────────────────────── Types ────────────────────────────── */
 
-export type IconName =
-  | "landmark"
-  | "workflow"
-  | "briefcase"
-  | "map-pin"
-  | "compass"
-  | "layers"
-  | "terminal";
-
 export type Media = {
   /** Path inside /public (e.g. "/work/weather/cover.png"). Leave undefined to show a labelled placeholder frame. */
   src?: string;
@@ -112,7 +103,6 @@ export type Role = {
   period: string;
   current?: boolean;
   summary: string;
-  tags: string[];
 };
 
 /* ────────────────────────────── Site ────────────────────────────── */
@@ -146,7 +136,6 @@ export const site = {
 export const navItems = [
   { label: "Work", href: "/#work", section: "work" },
   { label: "Visuals", href: "/#visual-design", section: "visual-design" },
-  { label: "How I Work", href: "/#how-i-work", section: "how-i-work" },
   { label: "Experience", href: "/#experience", section: "experience" },
 ] as const;
 
@@ -155,6 +144,7 @@ export const navCta = { label: "Get in Touch", href: "/#contact" } as const;
 /* ────────────────────────────── Hero ────────────────────────────── */
 
 export const hero = {
+  /** Shown on the social sharing card only. */
   eyebrow: ["Product Design", "Product Strategy", "Claude Code"],
   headline: {
     lead: "Product Designer who thinks in systems",
@@ -164,58 +154,26 @@ export const hero = {
     "3+ years designing fintech and SaaS products across Indian startups and an international design agency. I bridge business complexity, Figma systems, and functional AI-built prototypes.",
   primaryCta: { label: "View Selected Work", href: "#work" },
   secondaryCta: { label: "Download Resume", href: site.resume },
-  proof: [
-    {
-      label: "Domain Edge",
-      value: "Fintech, Complex Workflows & B.Com Financial Literacy",
-      icon: "landmark",
-    },
-    {
-      label: "Workflow",
-      value: "Figma (Auto Layout & Variables) → Live React via Claude Code",
-      icon: "workflow",
-    },
-    {
-      label: "Track Record",
-      value: "Startups + International Remote Agency (Poland)",
-      icon: "briefcase",
-    },
-    {
-      label: "Location",
-      value: "Chennai • Open to Bengaluru, Mumbai, Pune, Hyderabad, NCR & Remote",
-      icon: "map-pin",
-    },
-  ] satisfies { label: string; value: string; icon: IconName }[],
 };
 
 /* ──────────────────────── Section headings ──────────────────────── */
 
 export const sections = {
   work: {
-    eyebrow: "Selected Work",
     title: "Three projects, end to end.",
     description:
       "From framing the problem to shipping the UI: a live product I designed and built, a high-trust fintech redesign, and 0-to-1 product advisory.",
   },
   visual: {
-    eyebrow: "Visual Design",
     title: "Interfaces, up close.",
     description: "Dashboards, mobile apps and emails. Point at one to see it flat, or click to bring it closer.",
   },
-  process: {
-    eyebrow: "How I Work",
-    title: "A three-step operating system.",
-    description:
-      "Product thinking, systems design and working code in one loop, owned by one person.",
-  },
   experience: {
-    eyebrow: "Experience",
     title: "Background",
     description:
       "Fintech and SaaS product design across Indian startups, an international agency and independent consulting.",
   },
   articles: {
-    eyebrow: "Articles",
     title: "Notes from the work.",
     description: "Writing on product design, design systems and building with AI.",
   },
@@ -330,58 +288,6 @@ export const carousel = {
   pause: "Pause motion",
 };
 
-/* ───────────────────────────── How I Work ───────────────────────────── */
-
-export const process = [
-  {
-    index: "01",
-    title: "Frame the Product Problem",
-    text: "Align on business constraints, user drop-offs, and trade-offs before opening Figma.",
-    outputs: ["Problem brief", "Constraint map", "Success metrics"],
-    icon: "compass",
-  },
-  {
-    index: "02",
-    title: "Design Resilient Systems",
-    text: "Build scalable components, Auto Layout structures, variables, and real empty/error edge cases.",
-    outputs: ["Component library", "Variables & tokens", "Edge-state matrix"],
-    icon: "layers",
-  },
-  {
-    index: "03",
-    title: "Ship Functional Prototypes",
-    text: "Move past static clickable rectangles by building working React/Tailwind interfaces with Claude Code to test real interactions fast.",
-    outputs: ["Live React build", "Real-data states", "Shareable preview URL"],
-    icon: "terminal",
-  },
-] satisfies {
-  index: string;
-  title: string;
-  text: string;
-  outputs: string[];
-  icon: IconName;
-}[];
-
-// TODO: verify. Trim or extend so it matches tools you'd be happy to be interviewed on.
-export const toolkit = [
-  {
-    group: "Product",
-    items: ["Product discovery", "Problem framing", "Competitive UX analysis", "MVP scoping", "Prioritization"],
-  },
-  {
-    group: "Design",
-    items: ["Figma", "Auto Layout", "Variables & tokens", "Design systems", "Prototyping", "FigJam"],
-  },
-  {
-    group: "Build",
-    items: ["Claude Code", "React", "Next.js", "TypeScript", "Tailwind CSS", "Git & GitHub", "Vercel"],
-  },
-  {
-    group: "Domain",
-    items: ["Fintech", "B2B SaaS", "Onboarding & KYC", "Data-dense dashboards", "B.Com financial literacy"],
-  },
-];
-
 /* ───────────────────────────── Experience ───────────────────────────── */
 
 // TODO (optional): Replace generic company descriptors with real names where you're allowed to share them.
@@ -394,7 +300,6 @@ export const experience: Role[] = [
     current: true,
     summary:
       "Product discovery, UX flows, design systems, and AI-assisted prototyping for early-stage teams and independent web builds.",
-    tags: ["Product discovery", "Design systems", "Claude Code"],
   },
   {
     role: "Product Designer",
@@ -402,7 +307,6 @@ export const experience: Role[] = [
     location: "Chennai",
     period: "Jan 2025 – Jul 2025",
     summary: "Owned core product flows and UI execution for a fast-moving fintech product.",
-    tags: ["Fintech", "Core flows", "UI execution"],
   },
   {
     role: "Product Designer (Contract, Remote)",
@@ -410,7 +314,6 @@ export const experience: Role[] = [
     location: "Poland · Remote",
     period: "Jan 2022 – Nov 2022",
     summary: "Delivered remote UX/UI engagements across international client products.",
-    tags: ["Agency", "International clients", "UX/UI"],
   },
   {
     role: "UI/UX Designer (Remote)",
@@ -418,7 +321,6 @@ export const experience: Role[] = [
     location: "Mumbai · Remote",
     period: "Dec 2020 – Dec 2021",
     summary: "Designed end-to-end digital financial interfaces from first principles.",
-    tags: ["Fintech", "End-to-end UI"],
   },
 ];
 
@@ -439,8 +341,6 @@ export const ui = {
   readArticle: "Read article",
   comingSoon: "Coming soon",
   outcome: "Outcome",
-  outputs: "Outputs",
-  toolkit: "Toolkit",
   current: "Current",
   resume: "Resume PDF",
   backToTop: "Top",
@@ -503,7 +403,6 @@ export const articles: Article[] = [
 /* ────────────────────────────── Contact ────────────────────────────── */
 
 export const contact = {
-  eyebrow: "Contact",
   headline: {
     lead: "Looking for a product-minded designer who can own the problem and ship working UI?",
     emphasis: "Let’s talk.",

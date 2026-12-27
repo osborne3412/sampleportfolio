@@ -195,7 +195,47 @@
   font-feature-settings: "case";
 }
 
-/* Hairline grid used on hero + media placeholders */
+/* Hero backdrop: hairline blocks that light up (PixelGrid.tsx) */
+.pixel-grid {
+  --pixel-w: 96px;
+  --pixel-h: 38px;
+  --pixel-line: rgb(255 255 255 / 0.085);
+  --pixel-fill: rgb(46 200 60 / 0.07);
+  --pixel-edge: rgb(74 200 50 / 0.8);
+  --pixel-edge-low: rgb(74 200 50 / 0.28);
+  background-image:
+    linear-gradient(to right, var(--pixel-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pixel-line) 1px, transparent 1px);
+  background-size: var(--pixel-w) var(--pixel-h);
+}
+@media (min-width: 640px) {
+  .pixel-grid {
+    --pixel-w: 160px;
+    --pixel-h: 63px;
+  }
+}
+[data-theme="light"] .pixel-grid {
+  --pixel-line: rgb(10 10 11 / 0.07);
+  --pixel-fill: rgb(34 170 60 / 0.09);
+  --pixel-edge: rgb(30 150 55 / 0.65);
+  --pixel-edge-low: rgb(30 150 55 / 0.22);
+}
+.pixel {
+  position: absolute;
+  width: calc(var(--pixel-w) + 1px);
+  height: calc(var(--pixel-h) + 1px);
+  border: 1px solid;
+  border-image: linear-gradient(to bottom, var(--pixel-edge), var(--pixel-edge-low)) 1;
+  background: var(--pixel-fill);
+  opacity: 0;
+  transition: opacity 1.4s ease-out;
+}
+.pixel[data-lit] {
+  opacity: 1;
+  transition: opacity 0.35s ease-out;
+}
+
+/* Hairline grid used on contact + media placeholders */
 @utility bg-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),

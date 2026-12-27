@@ -14,7 +14,6 @@ export function SelectedWork() {
       <Container>
         <SectionHeading
           id="work-title"
-          eyebrow={sections.work.eyebrow}
           title={sections.work.title}
           description={sections.work.description}
           aside={

@@ -43,7 +43,7 @@ src/
 │   ├── sitemap.ts · robots.ts · icon.svg · not-found.tsx
 ├── components/
 │   ├── layout/                 # Navbar, ThemeToggle, Footer
-│   ├── sections/               # Hero, SelectedWork, HowIWork, Experience, Articles, Contact
+│   ├── sections/               # Hero, PixelGrid, SelectedWork, Experience, Articles, Contact
 │   ├── visual-design/          # isometric ring of glass cards with UI work
 │   ├── case-study/             # header, block renderer, table of contents, next project
 │   └── ui/                     # Button, primitives, MediaFrame, RichText, CopyEmailButton, BrandIcons
