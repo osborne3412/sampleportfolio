@@ -3,7 +3,7 @@ import { contact, site, ui } from "@/data/portfolio";
 import { buttonClasses, nudge } from "@/components/ui/Button";
 import { LinkedInIcon } from "@/components/ui/BrandIcons";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
-import { Container, Eyebrow, StatusDot } from "@/components/ui/primitives";
+import { Container } from "@/components/ui/primitives";
 
 export function Contact() {
   return (
@@ -12,11 +12,6 @@ export function Contact() {
         <div className="relative overflow-hidden rounded-[20px] shadow-card bg-surface">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-fade-b" />
           <div className="relative px-6 py-12 sm:px-12 sm:py-16">
-            <Eyebrow className="mb-5 flex items-center gap-2">
-              <StatusDot />
-              {contact.eyebrow} · {site.availability.label}
-            </Eyebrow>
-
             <h2
               id="contact-title"
               className="max-w-[30ch] text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-fg text-balance sm:text-[36px] lg:text-[40px]"

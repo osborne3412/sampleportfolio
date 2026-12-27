@@ -15,15 +15,6 @@
 
 /* ────────────────────────────── Types ────────────────────────────── */
 
-export type IconName =
-  | "landmark"
-  | "workflow"
-  | "briefcase"
-  | "map-pin"
-  | "compass"
-  | "layers"
-  | "terminal";
-
 export type Media = {
   /** Path inside /public (e.g. "/work/weather/cover.png"). Leave undefined to show a labelled placeholder frame. */
   src?: string;
@@ -87,23 +78,11 @@ export type Article = {
   date: string;
   /** e.g. "5 min read" */
   readTime: string;
-  /** Link to the article. While empty, the card shows as a placeholder and isn't clickable. */
+  /** Link to the article. While empty, the row shows as a placeholder and isn't clickable. */
   href: string;
-  cover: Media;
 };
 
-export type VisualDesign = {
-  src: string;
-  /** Original pixel size of the image. */
-  width: number;
-  height: number;
-  title: string;
-  description: string;
-  kind: string;
-  alt: string;
-  /** Details the camera zooms into, in random order. */
-  focus: { x: number; y: number; zoom: number }[];
-};
+export type GalleryId = "orders" | "menu" | "scan" | "lending" | "email" | "sales" | "invest";
 
 export type Role = {
   role: string;
@@ -112,7 +91,6 @@ export type Role = {
   period: string;
   current?: boolean;
   summary: string;
-  tags: string[];
 };
 
 /* ────────────────────────────── Site ────────────────────────────── */
@@ -133,7 +111,6 @@ export const site = {
   relocationNote:
     "Immediate Joiner • Open to Bengaluru, Mumbai, Pune, Hyderabad, Gurugram, Chennai & Remote",
   social: {
-    github: "https://github.com/osborne3412",
     linkedin: "https://www.linkedin.com/in/osborneadesign/",
   },
   // TODO: Add your resume PDF at /public/resume.pdf (the file name must match this path).
@@ -146,7 +123,6 @@ export const site = {
 export const navItems = [
   { label: "Work", href: "/#work", section: "work" },
   { label: "Visuals", href: "/#visual-design", section: "visual-design" },
-  { label: "How I Work", href: "/#how-i-work", section: "how-i-work" },
   { label: "Experience", href: "/#experience", section: "experience" },
 ] as const;
 
@@ -155,6 +131,7 @@ export const navCta = { label: "Get in Touch", href: "/#contact" } as const;
 /* ────────────────────────────── Hero ────────────────────────────── */
 
 export const hero = {
+  /** Shown on the social sharing card only. */
   eyebrow: ["Product Design", "Product Strategy", "Claude Code"],
   headline: {
     lead: "Product Designer who thinks in systems",
@@ -164,58 +141,26 @@ export const hero = {
     "3+ years designing fintech and SaaS products across Indian startups and an international design agency. I bridge business complexity, Figma systems, and functional AI-built prototypes.",
   primaryCta: { label: "View Selected Work", href: "#work" },
   secondaryCta: { label: "Download Resume", href: site.resume },
-  proof: [
-    {
-      label: "Domain Edge",
-      value: "Fintech, Complex Workflows & B.Com Financial Literacy",
-      icon: "landmark",
-    },
-    {
-      label: "Workflow",
-      value: "Figma (Auto Layout & Variables) → Live React via Claude Code",
-      icon: "workflow",
-    },
-    {
-      label: "Track Record",
-      value: "Startups + International Remote Agency (Poland)",
-      icon: "briefcase",
-    },
-    {
-      label: "Location",
-      value: "Chennai • Open to Bengaluru, Mumbai, Pune, Hyderabad, NCR & Remote",
-      icon: "map-pin",
-    },
-  ] satisfies { label: string; value: string; icon: IconName }[],
 };
 
 /* ──────────────────────── Section headings ──────────────────────── */
 
 export const sections = {
   work: {
-    eyebrow: "Selected Work",
     title: "Three projects, end to end.",
     description:
       "From framing the problem to shipping the UI: a live product I designed and built, a high-trust fintech redesign, and 0-to-1 product advisory.",
   },
   visual: {
-    eyebrow: "Visual Design",
     title: "Interfaces, up close.",
-    description: "Dashboards, mobile apps and emails. Point at one to see it flat, or click to bring it closer.",
-  },
-  process: {
-    eyebrow: "How I Work",
-    title: "A three-step operating system.",
-    description:
-      "Product thinking, systems design and working code in one loop, owned by one person.",
+    description: "Dashboards, mobile apps and emails in motion. Client names have been changed.",
   },
   experience: {
-    eyebrow: "Experience",
     title: "Background",
     description:
       "Fintech and SaaS product design across Indian startups, an international agency and independent consulting.",
   },
   articles: {
-    eyebrow: "Articles",
     title: "Notes from the work.",
     description: "Writing on product design, design systems and building with AI.",
   },
@@ -223,164 +168,61 @@ export const sections = {
 
 /* ───────────────────────────── Visual Design ───────────────────────────── */
 
-// The ring looks best with five to eight designs.
-// To add one: put the image in /public/visual-design (about 2000px wide), then
-// list 3–5 details worth zooming into. `x` and `y` are the centre of the detail
-// in pixels on the original image; `zoom` of 1.8–2.3 stays sharp.
-export const visualDesigns: VisualDesign[] = [
-  {
-    src: "/visual-design/restaurant-order-list.webp",
-    width: 2000,
-    height: 1500,
-    title: "iTable.me",
-    description: "Order management for restaurants",
-    kind: "Web dashboard",
-    alt: "Restaurant order list with date and branch filters, order status counts and a table of orders",
-    focus: [
-      { x: 790, y: 684, zoom: 2.2 }, // status counts
-      { x: 1450, y: 430, zoom: 2.1 }, // filters and export
-      { x: 1480, y: 990, zoom: 2.1 }, // order table
-      { x: 400, y: 610, zoom: 2.1 }, // navigation
-    ],
-  },
-  {
-    src: "/visual-design/goal-investing-app.webp",
-    width: 2000,
-    height: 1500,
-    title: "Inv.Capital",
-    description: "Goal-based investing",
-    kind: "Mobile app",
-    alt: "Investing app screens: welcome, goal picker, rewards and an investment calculator",
-    focus: [
-      { x: 520, y: 290, zoom: 2.2 }, // returns banner
-      { x: 690, y: 680, zoom: 2.3 }, // bond card
-      { x: 1270, y: 720, zoom: 2.2 }, // rewards
-      { x: 1040, y: 140, zoom: 2.2 }, // goal picker
-      { x: 930, y: 1240, zoom: 2.2 }, // calculator
-    ],
-  },
-  {
-    src: "/visual-design/restaurant-sales-mobile.webp",
-    width: 2000,
-    height: 1203,
-    title: "iTable",
-    description: "Sales and profit at a glance",
-    kind: "Mobile dashboard",
-    alt: "Dark mobile dashboard with daily sales, daily profit and branch sales charts",
-    focus: [
-      { x: 1000, y: 470, zoom: 2.2 }, // branch sales chart
-      { x: 420, y: 330, zoom: 2.2 }, // daily totals
-      { x: 1000, y: 865, zoom: 2.2 }, // discounts and receipts
-      { x: 1580, y: 520, zoom: 2.2 }, // weekly and monthly
-    ],
-  },
-  {
-    src: "/visual-design/p2p-lending-review.webp",
-    width: 2000,
-    height: 1422,
-    title: "P2P Empire",
-    description: "Comparing P2P lending platforms",
-    kind: "Mobile web",
-    alt: "Mobile review page for a lending platform with ratings, features and highlights",
-    focus: [
-      { x: 460, y: 190, zoom: 2.2 }, // review header
-      { x: 400, y: 640, zoom: 2.1 }, // summary card
-      { x: 1010, y: 420, zoom: 2.2 }, // ratings
-      { x: 1600, y: 590, zoom: 2.2 }, // table of contents
-      { x: 960, y: 960, zoom: 2.2 }, // features
-    ],
-  },
-  {
-    src: "/visual-design/sip-emails.webp",
-    width: 1600,
-    height: 1200,
-    title: "SIP updates",
-    description: "Confirming a monthly investment",
-    kind: "Email",
-    alt: "Investment emails: a four-step guide and a confirmation with fund details",
-    focus: [
-      { x: 1290, y: 430, zoom: 2.1 }, // illustration
-      { x: 830, y: 440, zoom: 2 }, // headline
-      { x: 1045, y: 900, zoom: 1.8 }, // fund table
-      { x: 330, y: 190, zoom: 2 }, // first steps
-    ],
-  },
-  {
-    src: "/visual-design/food-allergen-checker.webp",
-    width: 1600,
-    height: 1200,
-    title: "Allergen checker",
-    description: "Food safety and ESG ratings",
-    kind: "Mobile app",
-    alt: "Food scanner screens showing allergens found, ESG rating and alternative products",
-    focus: [
-      { x: 290, y: 430, zoom: 2 }, // ESG rating
-      { x: 800, y: 280, zoom: 2.3 }, // welcome banner
-      { x: 1310, y: 640, zoom: 2 }, // allergens found
-      { x: 290, y: 690, zoom: 2 }, // alternatives
-    ],
-  },
-];
-
-export const carousel = {
-  label: "Visual design work",
-  previous: "Previous design",
-  next: "Next design",
+// Client names in these screens are replaced with generic ones. Do the same for any
+// new design before adding it to /public/visual-design: this repo is public.
+// Each `id` has a scene in src/components/visual-design/scenes.tsx.
+export const gallery: {
+  play: string;
+  pause: string;
+  designs: { id: GalleryId; title: string; kind: string; alt: string }[];
+} = {
   play: "Play motion",
   pause: "Pause motion",
+  designs: [
+    {
+      id: "orders",
+      title: "Restaurant operations",
+      kind: "Web and mobile",
+      alt: "Restaurant order list with filters and status counts, surrounded by the matching mobile screens",
+    },
+    {
+      id: "menu",
+      title: "Taking an order",
+      kind: "Mobile app",
+      alt: "Menu screen where choosing a dish opens a sheet to pick ingredients and add it to the order",
+    },
+    {
+      id: "scan",
+      title: "Device manager",
+      kind: "Mobile app",
+      alt: "Device manager app running a virus scan, with a progress ring and completed steps",
+    },
+    {
+      id: "lending",
+      title: "Comparing lenders",
+      kind: "Mobile web",
+      alt: "Peer-to-peer lending pages with platform ratings and bonus offers",
+    },
+    {
+      id: "email",
+      title: "Investment confirmed",
+      kind: "Email",
+      alt: "Email confirming a monthly investment, with a table of funds, amounts and dates",
+    },
+    {
+      id: "sales",
+      title: "Sales at a glance",
+      kind: "Light and dark",
+      alt: "Mobile sales dashboard in light and dark themes with daily totals and branch charts",
+    },
+    {
+      id: "invest",
+      title: "Goal-based investing",
+      kind: "Mobile app",
+      alt: "Investing app flow: choose a goal, welcome screen, investment calculator and rewards",
+    },
+  ],
 };
-
-/* ───────────────────────────── How I Work ───────────────────────────── */
-
-export const process = [
-  {
-    index: "01",
-    title: "Frame the Product Problem",
-    text: "Align on business constraints, user drop-offs, and trade-offs before opening Figma.",
-    outputs: ["Problem brief", "Constraint map", "Success metrics"],
-    icon: "compass",
-  },
-  {
-    index: "02",
-    title: "Design Resilient Systems",
-    text: "Build scalable components, Auto Layout structures, variables, and real empty/error edge cases.",
-    outputs: ["Component library", "Variables & tokens", "Edge-state matrix"],
-    icon: "layers",
-  },
-  {
-    index: "03",
-    title: "Ship Functional Prototypes",
-    text: "Move past static clickable rectangles by building working React/Tailwind interfaces with Claude Code to test real interactions fast.",
-    outputs: ["Live React build", "Real-data states", "Shareable preview URL"],
-    icon: "terminal",
-  },
-] satisfies {
-  index: string;
-  title: string;
-  text: string;
-  outputs: string[];
-  icon: IconName;
-}[];
-
-// TODO: verify. Trim or extend so it matches tools you'd be happy to be interviewed on.
-export const toolkit = [
-  {
-    group: "Product",
-    items: ["Product discovery", "Problem framing", "Competitive UX analysis", "MVP scoping", "Prioritization"],
-  },
-  {
-    group: "Design",
-    items: ["Figma", "Auto Layout", "Variables & tokens", "Design systems", "Prototyping", "FigJam"],
-  },
-  {
-    group: "Build",
-    items: ["Claude Code", "React", "Next.js", "TypeScript", "Tailwind CSS", "Git & GitHub", "Vercel"],
-  },
-  {
-    group: "Domain",
-    items: ["Fintech", "B2B SaaS", "Onboarding & KYC", "Data-dense dashboards", "B.Com financial literacy"],
-  },
-];
 
 /* ───────────────────────────── Experience ───────────────────────────── */
 
@@ -394,7 +236,6 @@ export const experience: Role[] = [
     current: true,
     summary:
       "Product discovery, UX flows, design systems, and AI-assisted prototyping for early-stage teams and independent web builds.",
-    tags: ["Product discovery", "Design systems", "Claude Code"],
   },
   {
     role: "Product Designer",
@@ -402,7 +243,6 @@ export const experience: Role[] = [
     location: "Chennai",
     period: "Jan 2025 – Jul 2025",
     summary: "Owned core product flows and UI execution for a fast-moving fintech product.",
-    tags: ["Fintech", "Core flows", "UI execution"],
   },
   {
     role: "Product Designer (Contract, Remote)",
@@ -410,7 +250,6 @@ export const experience: Role[] = [
     location: "Poland · Remote",
     period: "Jan 2022 – Nov 2022",
     summary: "Delivered remote UX/UI engagements across international client products.",
-    tags: ["Agency", "International clients", "UX/UI"],
   },
   {
     role: "UI/UX Designer (Remote)",
@@ -418,7 +257,6 @@ export const experience: Role[] = [
     location: "Mumbai · Remote",
     period: "Dec 2020 – Dec 2021",
     summary: "Designed end-to-end digital financial interfaces from first principles.",
-    tags: ["Fintech", "End-to-end UI"],
   },
 ];
 
@@ -436,11 +274,8 @@ export const ui = {
   skipToContent: "Skip to content",
   caseStudiesCount: "case studies",
   readCaseStudy: "Read case study",
-  readArticle: "Read article",
   comingSoon: "Coming soon",
   outcome: "Outcome",
-  outputs: "Outputs",
-  toolkit: "Toolkit",
   current: "Current",
   resume: "Resume PDF",
   backToTop: "Top",
@@ -448,7 +283,7 @@ export const ui = {
   allWork: "All work",
   onThisPage: "On this page",
   nextCaseStudy: "Next case study",
-  exploreBuild: { label: "Explore the build", text: "Try the live product or read the code." },
+  exploreBuild: { label: "Explore the build", text: "Try the live product." },
   notFound: {
     eyebrow: "404 · Not found",
     title: "This page doesn’t exist.",
@@ -459,8 +294,7 @@ export const ui = {
 
 /* ───────────────────────────── Articles ───────────────────────────── */
 
-// TODO: Replace with your articles. Put cover images in /public/articles and set
-// `cover.src` (e.g. "/articles/my-post.png"). Leave the list empty to hide the section.
+// TODO: Replace with your articles. Leave the list empty to hide the section.
 export const articles: Article[] = [
   {
     title: "[TODO: article 1 title]",
@@ -468,11 +302,6 @@ export const articles: Article[] = [
     date: "[TODO: date]",
     readTime: "[TODO: read time]",
     href: "",
-    cover: {
-      alt: "Article 1 cover",
-      placeholder: "Article cover image",
-      hint: "1600 × 900 · PNG or JPG",
-    },
   },
   {
     title: "[TODO: article 2 title]",
@@ -480,11 +309,6 @@ export const articles: Article[] = [
     date: "[TODO: date]",
     readTime: "[TODO: read time]",
     href: "",
-    cover: {
-      alt: "Article 2 cover",
-      placeholder: "Article cover image",
-      hint: "1600 × 900 · PNG or JPG",
-    },
   },
   {
     title: "[TODO: article 3 title]",
@@ -492,18 +316,12 @@ export const articles: Article[] = [
     date: "[TODO: date]",
     readTime: "[TODO: read time]",
     href: "",
-    cover: {
-      alt: "Article 3 cover",
-      placeholder: "Article cover image",
-      hint: "1600 × 900 · PNG or JPG",
-    },
   },
 ];
 
 /* ────────────────────────────── Contact ────────────────────────────── */
 
 export const contact = {
-  eyebrow: "Contact",
   headline: {
     lead: "Looking for a product-minded designer who can own the problem and ship working UI?",
     emphasis: "Let’s talk.",
@@ -537,7 +355,6 @@ export const caseStudies: CaseStudy[] = [
     links: [
       // TODO: Add the live URL and repo URL. Empty hrefs render as visible TODO markers.
       { label: "Live Demo", href: "" },
-      { label: "GitHub", href: "" },
     ],
     cover: {
       alt: "Model comparison view of the weather forecast tracker on mobile and desktop",

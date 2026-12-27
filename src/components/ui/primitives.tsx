@@ -44,19 +44,12 @@ export function Badge({ children, className }: { children: ReactNode; className?
   );
 }
 
-/** Small mono eyebrow above section titles. */
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("label-caps text-subtle", className)}>{children}</p>;
-}
-
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   aside,
   id,
 }: {
-  eyebrow: string;
   title: string;
   description?: string;
   aside?: ReactNode;
@@ -65,10 +58,6 @@ export function SectionHeading({
   return (
     <div className="mb-10 flex flex-col gap-6 md:mb-12 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
-        <Eyebrow className="mb-3 flex items-center gap-2">
-          <span aria-hidden className="h-px w-5 bg-border-strong" />
-          {eyebrow}
-        </Eyebrow>
         <h2 id={id} className="text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-fg sm:text-[32px]">
           {title}
         </h2>
