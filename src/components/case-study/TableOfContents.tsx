@@ -9,7 +9,7 @@ export function TableOfContents({ items }: { items: { id: string; title: string 
 
   return (
     <nav aria-label={ui.onThisPage} className="sticky top-24">
-      <p className="label-mono mb-4 text-subtle">{ui.onThisPage}</p>
+      <p className="label-caps mb-4 text-subtle">{ui.onThisPage}</p>
       <ol className="space-y-0.5 border-l border-border">
         {items.map((item, index) => {
           const isActive = active === item.id;
@@ -25,7 +25,7 @@ export function TableOfContents({ items }: { items: { id: string; title: string 
                     : "border-transparent text-subtle hover:border-border-strong hover:text-muted",
                 )}
               >
-                <span className="font-mono text-[11px] leading-[19px] opacity-70">
+                <span className="tabular-nums text-[11px] leading-[19px] opacity-70">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {item.title}

@@ -18,7 +18,7 @@ export function SelectedWork() {
           title={sections.work.title}
           description={sections.work.description}
           aside={
-            <p className="label-mono text-subtle">
+            <p className="label-caps text-subtle">
               {String(caseStudies.length).padStart(2, "0")} {ui.caseStudiesCount}
             </p>
           }
@@ -47,23 +47,23 @@ function ProjectCard({
   return (
     <article
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-[10px] border border-border bg-surface transition-[border-color,box-shadow] duration-200 hover:border-border-strong hover:shadow-card has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent",
+        "group relative flex flex-col overflow-hidden rounded-[20px] bg-surface shadow-card transition-shadow duration-300 ease-out hover:shadow-card-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent",
         featured && "lg:col-span-2 lg:grid lg:grid-cols-[1.35fr_1fr]",
       )}
     >
-      <div className={cn("border-b border-border", featured && "lg:border-b-0 lg:border-r")}>
+      <div className={cn("p-2 pb-0", featured && "lg:pb-2 lg:pr-0")}>
         <MediaFrame
           media={study.cover}
           priority={featured}
           sizes={featured ? "(min-width: 1024px) 620px, 100vw" : "(min-width: 1024px) 540px, 100vw"}
-          className={cn(featured && "lg:h-full lg:aspect-auto lg:min-h-[340px]")}
+          className={cn("rounded-[13px] shadow-chip", featured && "lg:h-full lg:aspect-auto lg:min-h-[340px]")}
         />
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <Badge>{study.badge}</Badge>
-          <span className="label-mono text-subtle">
+          <span className="label-caps text-subtle">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
@@ -76,15 +76,15 @@ function ProjectCard({
             {study.title}
           </Link>
           {study.period ? (
-            <span className="ml-2 font-mono text-[13px] font-normal tracking-normal text-subtle">
+            <span className="ml-2 tabular-nums text-[13px] font-normal tracking-normal text-subtle">
               {study.period}
             </span>
           ) : null}
         </h3>
 
-        <p className="mt-2 text-[14px] leading-relaxed text-muted">{study.summary}</p>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted">{study.summary}</p>
 
-        <p className="mt-4 flex gap-2 text-[14px] leading-snug text-fg">
+        <p className="mt-4 flex gap-2 text-[15px] leading-snug text-fg">
           <CornerDownRight className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           <span>
             <span className="sr-only">{ui.outcome}: </span>
@@ -105,7 +105,7 @@ function ProjectCard({
           className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[13px] font-medium text-fg"
         >
           {ui.readCaseStudy}
-          <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          <ArrowRight className="size-3.5 transition duration-200 ease-out group-hover:translate-x-1 group-hover:text-accent" />
         </span>
       </div>
     </article>

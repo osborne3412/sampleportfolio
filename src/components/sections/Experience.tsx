@@ -21,9 +21,9 @@ export function Experience() {
               className="grid gap-x-10 gap-y-2 border-b border-border py-6 md:grid-cols-[200px_1fr]"
             >
               <div className="flex items-center gap-3 md:block">
-                <p className="font-mono text-[12px] text-muted">{item.period}</p>
+                <p className="tabular-nums text-[12px] text-muted">{item.period}</p>
                 {item.current ? (
-                  <span className="label-mono inline-flex items-center gap-1.5 text-[10px] text-positive md:mt-2">
+                  <span className="label-caps inline-flex items-center gap-1.5 text-[10px] text-positive md:mt-2">
                     <span aria-hidden className="size-1.5 rounded-full bg-positive" />
                     {ui.current}
                   </span>
@@ -44,12 +44,12 @@ export function Experience() {
                 <p className="mt-0.5 text-[14px] text-muted">
                   {item.org} <span className="text-subtle">·</span> {item.location}
                 </p>
-                <p className="mt-3 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+                <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted">
                   {item.summary}
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1" aria-label="Focus areas">
                   {item.tags.map((tag) => (
-                    <li key={tag} className="font-mono text-[11px] text-subtle">
+                    <li key={tag} className="tabular-nums text-[11px] text-subtle">
                       #{tag.toLowerCase().replace(/\s+/g, "-")}
                     </li>
                   ))}
@@ -60,7 +60,7 @@ export function Experience() {
 
           {/* Education */}
           <li className="grid gap-x-10 gap-y-2 py-6 md:grid-cols-[200px_1fr]">
-            <p className="font-mono text-[12px] text-muted">{education.year}</p>
+            <p className="tabular-nums text-[12px] text-muted">{education.year}</p>
             <div className="relative md:border-l md:border-border md:pl-8">
               <span
                 aria-hidden
@@ -73,7 +73,7 @@ export function Experience() {
               {education.institution ? (
                 <p className="mt-0.5 text-[14px] text-muted">{education.institution}</p>
               ) : null}
-              <p className="mt-3 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+              <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted">
                 {education.summary}
               </p>
             </div>

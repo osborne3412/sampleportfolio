@@ -2,7 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { buttonClasses } from "./Button";
 
 async function copyText(value: string) {
   try {
@@ -47,17 +47,17 @@ export function CopyEmailButton({ email, className }: { email: string; className
         type="button"
         onClick={handleCopy}
         aria-label={`Copy email address ${email}`}
-        className={cn(
-          "group inline-flex h-11 items-center gap-3 rounded-md bg-fg pl-4 pr-1.5 text-sm font-medium text-canvas transition-colors hover:bg-fg/85 active:translate-y-px",
-          className,
-        )}
+        className={buttonClasses({ size: "lg", className: `justify-between gap-3 pr-1.5 ${className ?? ""}` })}
       >
-        <span className="font-mono text-[13px]">{email}</span>
+        <span>{email}</span>
         <span
           aria-hidden
-          className="flex h-8 items-center gap-1.5 rounded bg-canvas/10 px-2.5 text-xs transition-colors group-hover:bg-canvas/15"
+          className="flex h-8 items-center gap-1.5 rounded-[7px] bg-canvas/10 px-2.5 text-xs transition-colors duration-200 ease-out group-hover/btn:bg-canvas/20"
         >
-          {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+          <span className="relative size-4">
+            <Copy className={`absolute inset-0 transition duration-200 ease-out ${copied ? "scale-50 opacity-0" : ""}`} />
+            <Check className={`absolute inset-0 transition duration-200 ease-out ${copied ? "" : "scale-50 opacity-0"}`} />
+          </span>
           {copied ? "Copied" : "Copy"}
         </span>
       </button>

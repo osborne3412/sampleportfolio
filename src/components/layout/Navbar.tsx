@@ -12,7 +12,7 @@ import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { StatusDot } from "@/components/ui/primitives";
 import { ThemeToggle } from "./ThemeToggle";
 
-const SECTION_IDS = [...navItems.map((item) => item.section), "contact"];
+const SECTION_IDS = [...navItems.map((item) => item.section), "articles", "contact"];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -44,7 +44,7 @@ export function Navbar() {
           <Link
             href="/"
             onClick={close}
-            className="rounded text-[15px] font-semibold tracking-[-0.02em] text-fg"
+            className="rounded font-title text-[15px] font-semibold tracking-[-0.02em] text-fg"
           >
             {site.name}
           </Link>
@@ -69,7 +69,7 @@ export function Navbar() {
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "relative rounded-md px-3 py-1.5 text-[13px] transition-colors hover:text-fg",
+                      "relative whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] lg:px-3 transition-colors hover:text-fg",
                       isActive ? "text-fg" : "text-muted",
                     )}
                   >
@@ -77,7 +77,7 @@ export function Navbar() {
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute inset-x-3 -bottom-[13px] h-px bg-fg transition-opacity duration-200",
+                        "absolute inset-x-2 -bottom-[13px] h-px bg-fg transition-opacity duration-200 lg:inset-x-3",
                         isActive ? "opacity-100" : "opacity-0",
                       )}
                     />

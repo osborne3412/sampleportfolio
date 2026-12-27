@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <Container className="flex flex-col gap-5 py-8">
-        <div className="flex items-start gap-2.5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.06em] text-muted">
+        <div className="flex items-start gap-2.5 tabular-nums text-[11px] uppercase leading-relaxed tracking-[0.06em] text-muted">
           <StatusDot className="mt-[5px] shrink-0" />
           <span>{site.relocationNote}</span>
         </div>

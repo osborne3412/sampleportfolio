@@ -9,7 +9,7 @@ export function BlockRenderer({ block }: { block: Block }) {
   switch (block.type) {
     case "paragraph":
       return (
-        <p className="max-w-[68ch] text-[16px] leading-[1.75] text-muted">
+        <p className="max-w-[68ch] text-[17px] leading-[1.7] text-muted">
           <RichText text={block.text} />
         </p>
       );
@@ -18,7 +18,7 @@ export function BlockRenderer({ block }: { block: Block }) {
       return (
         <ul className="max-w-[68ch] space-y-2.5">
           {block.items.map((item) => (
-            <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-muted">
+            <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-muted">
               <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden />
               <span>
                 <RichText text={item} />
@@ -32,17 +32,17 @@ export function BlockRenderer({ block }: { block: Block }) {
       return (
         <div
           className={cn(
-            "grid gap-px overflow-hidden rounded-[10px] border border-border bg-border",
+            "grid gap-px overflow-hidden rounded-2xl shadow-card bg-border",
             block.columns === 3 ? "md:grid-cols-3" : "sm:grid-cols-2",
           )}
         >
           {block.items.map((item) => (
             <div key={item.title} className="bg-surface p-5">
-              {item.label ? <p className="label-mono mb-3 text-[10px] text-subtle">{item.label}</p> : null}
+              {item.label ? <p className="label-caps mb-3 text-[10px] text-subtle">{item.label}</p> : null}
               <h3 className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-fg">
                 {item.title}
               </h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted">
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
                 <RichText text={item.text} />
               </p>
             </div>
@@ -58,12 +58,12 @@ export function BlockRenderer({ block }: { block: Block }) {
               {index < block.items.length - 1 ? (
                 <span aria-hidden className="absolute left-[13px] top-8 bottom-1 w-px bg-border" />
               ) : null}
-              <span className="relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface font-mono text-[11px] text-muted">
+              <span className="relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border border-border-strong bg-surface tabular-nums text-[11px] text-muted">
                 {index + 1}
               </span>
               <div className="pt-0.5">
                 <h3 className="text-[15px] font-semibold text-fg">{item.title}</h3>
-                <p className="mt-1 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+                <p className="mt-1 max-w-[62ch] text-[15px] leading-relaxed text-muted">
                   <RichText text={item.text} />
                 </p>
               </div>
@@ -74,13 +74,13 @@ export function BlockRenderer({ block }: { block: Block }) {
 
     case "table":
       return (
-        <div className="overflow-x-auto rounded-[10px] border border-border">
+        <div className="overflow-x-auto rounded-2xl shadow-card">
           <table className="w-full min-w-[620px] border-collapse text-left text-[14px]">
             <caption className="sr-only">{block.caption}</caption>
             <thead className="bg-elevated/60">
               <tr>
                 {block.columns.map((column) => (
-                  <th key={column} scope="col" className="label-mono px-4 py-3 text-[10px] font-normal text-subtle">
+                  <th key={column} scope="col" className="label-caps px-4 py-3 text-[10px] font-normal text-subtle">
                     {column}
                   </th>
                 ))}
@@ -111,13 +111,13 @@ export function BlockRenderer({ block }: { block: Block }) {
       return (
         <dl
           className={cn(
-            "grid gap-px overflow-hidden rounded-[10px] border border-border bg-border",
+            "grid gap-px overflow-hidden rounded-2xl shadow-card bg-border",
             block.items.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3",
           )}
         >
           {block.items.map((item) => (
             <div key={item.label} className="flex flex-col gap-2 bg-surface p-5">
-              <dt className="label-mono text-[10px] text-subtle">{item.label}</dt>
+              <dt className="label-caps text-[10px] text-subtle">{item.label}</dt>
               <dd className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-fg">
                 <RichText text={item.value} />
               </dd>
@@ -129,8 +129,8 @@ export function BlockRenderer({ block }: { block: Block }) {
 
     case "callout":
       return (
-        <aside className="rounded-[10px] border border-border bg-surface p-5 sm:p-6">
-          <p className="label-mono mb-2 flex items-center gap-2 text-[10px] text-accent">
+        <aside className="rounded-2xl shadow-card bg-surface p-5 sm:p-6">
+          <p className="label-caps mb-2 flex items-center gap-2 text-[10px] text-accent">
             <span aria-hidden className="h-px w-4 bg-accent" />
             {block.label}
           </p>
@@ -147,7 +147,7 @@ export function BlockRenderer({ block }: { block: Block }) {
           <blockquote className="text-[17px] leading-relaxed text-fg">
             <RichText text={block.text} />
           </blockquote>
-          <figcaption className="mt-2 font-mono text-[12px] text-subtle">
+          <figcaption className="mt-2 tabular-nums text-[12px] text-subtle">
             <RichText text={block.source} />
           </figcaption>
         </figure>
@@ -156,7 +156,7 @@ export function BlockRenderer({ block }: { block: Block }) {
     case "media":
       return (
         <figure>
-          <div className="overflow-hidden rounded-[10px] border border-border">
+          <div className="overflow-hidden rounded-2xl shadow-card">
             <MediaFrame media={block.media} sizes="(min-width: 1024px) 780px, 100vw" />
           </div>
           {block.media.src ? (

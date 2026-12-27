@@ -20,7 +20,7 @@ export function Tag({ children, className }: { children: ReactNode; className?: 
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center rounded border border-border bg-elevated/60 px-2 font-mono text-[11px] text-muted",
+        "inline-flex h-6 items-center rounded-md bg-elevated px-2 shadow-chip tabular-nums text-[11px] text-muted",
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function Badge({ children, className }: { children: ReactNode; className?
   return (
     <span
       className={cn(
-        "label-mono inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface px-2.5 py-1 text-[10px] text-muted",
+        "label-caps inline-flex items-center gap-1.5 rounded-full bg-surface px-2.5 shadow-secondary py-1 text-[10px] text-muted",
         className,
       )}
     >
@@ -46,7 +46,7 @@ export function Badge({ children, className }: { children: ReactNode; className?
 
 /** Small mono eyebrow above section titles. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cn("label-mono text-subtle", className)}>{children}</p>;
+  return <p className={cn("label-caps text-subtle", className)}>{children}</p>;
 }
 
 export function SectionHeading({
@@ -73,7 +73,7 @@ export function SectionHeading({
           {title}
         </h2>
         {description ? (
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-3 text-[16px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {aside ? <div className="shrink-0">{aside}</div> : null}

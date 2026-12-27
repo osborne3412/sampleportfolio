@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/primitives";
 export default function NotFound() {
   return (
     <Container className="flex min-h-[60vh] flex-col items-start justify-center py-24">
-      <p className="label-mono text-subtle">{ui.notFound.eyebrow}</p>
+      <p className="label-caps text-subtle">{ui.notFound.eyebrow}</p>
       <h1 className="mt-4 text-[36px] font-semibold tracking-[-0.03em] text-fg sm:text-[44px]">
         {ui.notFound.title}
       </h1>
