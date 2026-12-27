@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { navCta, navItems, site } from "@/data/portfolio";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
 import { buttonClasses } from "@/components/ui/Button";
-import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { StatusDot } from "@/components/ui/primitives";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -85,18 +84,6 @@ export function Navbar() {
                 </li>
               );
             })}
-            <li>
-              <a
-                href={site.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] text-muted transition-colors hover:text-fg"
-              >
-                <GitHubIcon className="size-3.5" />
-                GitHub
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
           </ul>
           <ThemeToggle className="ml-1" />
           <Link href={navCta.href} className={buttonClasses({ size: "sm", className: "ml-2" })}>
@@ -139,21 +126,6 @@ export function Navbar() {
               </Link>
             </li>
           ))}
-          <li>
-            <a
-              href={site.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={close}
-              className="flex h-11 items-center justify-between border-b border-border text-[15px] text-fg"
-            >
-              <span className="inline-flex items-center gap-2">
-                <GitHubIcon className="size-4" /> GitHub
-              </span>
-              <ArrowUpRight className="size-4 text-subtle" aria-hidden />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
           <li className="pt-3">
             <Link
               href={navCta.href}

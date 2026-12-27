@@ -123,7 +123,6 @@ export const site = {
   relocationNote:
     "Immediate Joiner • Open to Bengaluru, Mumbai, Pune, Hyderabad, Gurugram, Chennai & Remote",
   social: {
-    github: "https://github.com/osborne3412",
     linkedin: "https://www.linkedin.com/in/osborneadesign/",
   },
   // TODO: Add your resume PDF at /public/resume.pdf (the file name must match this path).
@@ -348,7 +347,7 @@ export const ui = {
   allWork: "All work",
   onThisPage: "On this page",
   nextCaseStudy: "Next case study",
-  exploreBuild: { label: "Explore the build", text: "Try the live product or read the code." },
+  exploreBuild: { label: "Explore the build", text: "Try the live product." },
   notFound: {
     eyebrow: "404 · Not found",
     title: "This page doesn’t exist.",
@@ -436,7 +435,6 @@ export const caseStudies: CaseStudy[] = [
     links: [
       // TODO: Add the live URL and repo URL. Empty hrefs render as visible TODO markers.
       { label: "Live Demo", href: "" },
-      { label: "GitHub", href: "" },
     ],
     cover: {
       alt: "Model comparison view of the weather forecast tracker on mobile and desktop",
